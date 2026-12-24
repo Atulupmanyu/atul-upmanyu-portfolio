@@ -22,8 +22,8 @@ export default function OpenGraphImage() {
           backgroundImage:
             "radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.28), transparent 46%), radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.22), transparent 48%)",
           padding: "72px",
-          color: "#F5F4F8",
-          border: "1px solid rgba(184, 194, 255, 0.24)",
+          color: "#F5F5FA",
+          border: "1px solid rgba(182, 156, 255, 0.28)",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
             fontSize: 18,
             letterSpacing: "0.24em",
             textTransform: "uppercase",
-            color: "#B8C2FF",
+            color: "#B69CFF",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -75,7 +75,7 @@ export default function OpenGraphImage() {
             <span>Modern Websites That</span>
             <div style={{ display: "flex", gap: 18, alignItems: "baseline" }}>
               <span>Help Businesses</span>
-              <span style={{ fontStyle: "italic", color: "#B8C2FF" }}>
+              <span style={{ fontStyle: "italic", color: "#B69CFF" }}>
                 Grow.
               </span>
             </div>
@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
               display: "flex",
               fontFamily: "sans-serif",
               fontSize: 24,
-              color: "#A5A5B8",
+              color: "#D1D3DF",
             }}
           >
             Web Developer · Business Websites · E-Commerce · Landing Pages
@@ -103,10 +103,10 @@ export default function OpenGraphImage() {
             fontSize: 17,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#A5A5B8",
+            color: "#A5A7BC",
           }}
         >
-          <span style={{ color: "#B8C2FF" }}>Featured: KLOTHÉ KÜHL</span>
+          <span style={{ color: "#B69CFF" }}>Featured: KLOTHÉ KÜHL</span>
           <span>atulupmanyu478@gmail.com</span>
         </div>
       </div>

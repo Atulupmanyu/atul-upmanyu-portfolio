@@ -75,7 +75,7 @@ export function Navbar() {
             <span className="relative flex h-9 w-9 items-center justify-center border border-gold/45 bg-charcoal/90 font-serif text-base font-medium tracking-tight text-ivory transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-obsidian">
               {PROFILE.monogram}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-ivory/95 transition-colors group-hover:text-gold-soft sm:text-[11px]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-ivory transition-colors group-hover:text-gold sm:text-[11px]">
               {PROFILE.name}
             </span>
           </a>
@@ -89,7 +89,7 @@ export function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "true" : undefined}
                     className={`relative py-2 font-mono text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 ${
-                      isActive ? "text-gold" : "text-ash hover:text-ivory"
+                      isActive ? "text-violet" : "text-bone hover:text-ivory"
                     }`}
                   >
                     {link.label}
@@ -108,7 +108,7 @@ export function Navbar() {
 
           <a
             href="#quote"
-            className="hidden min-h-[44px] items-center border border-gold/45 bg-gold/[0.06] px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft transition-all duration-300 hover:border-gold hover:bg-gold hover:text-obsidian md:inline-flex"
+            className="btn-gold hidden min-h-[44px] items-center px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] md:inline-flex"
           >
             Start an Enquiry
           </a>

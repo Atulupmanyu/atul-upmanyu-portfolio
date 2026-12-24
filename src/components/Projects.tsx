@@ -127,7 +127,7 @@ export function Projects() {
               />
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-between p-6 md:flex">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/85">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory">
                   Editorial Storefront · {FEATURED_PROJECT.index}
                 </span>
                 <span className="border border-silver/30 bg-void/65 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft backdrop-blur-md transition-colors duration-300 group-hover:border-violet group-hover:bg-ivory group-hover:text-obsidian">
@@ -143,7 +143,7 @@ export function Projects() {
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
                 {FEATURED_PROJECT.category}
               </p>
-              <p className="mt-3 max-w-2xl text-[15px] leading-[1.85] text-bone/85 sm:text-base">
+              <p className="mt-3 max-w-2xl text-[15px] leading-[1.85] text-bone sm:text-base">
                 {FEATURED_PROJECT.description}
               </p>
 
@@ -154,7 +154,7 @@ export function Projects() {
                 {FEATURED_PROJECT.technologies.map((tech) => (
                   <li
                     key={tech}
-                    className="border border-silver/15 bg-obsidian/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ash"
+                    className="border border-silver/20 bg-surface/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone"
                   >
                     {tech}
                   </li>
@@ -201,7 +201,7 @@ export function Projects() {
             </span>
             <a
               href="#contact"
-              className="gold-link inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-soft"
+              className="gold-link inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-violet hover:text-gold-soft"
             >
               <span>Want a website like this? Let&apos;s talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -192,7 +192,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
             accent={CONTACT.headingAccent}
           />
           <Reveal delay={0.06}>
-            <p className="mt-5 max-w-xl text-[15px] leading-[1.8] text-ash sm:text-base">
+            <p className="mt-5 max-w-xl text-[15px] leading-[1.8] text-bone sm:text-base">
               {CONTACT.description}
             </p>
           </Reveal>
@@ -260,7 +260,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                             {social.handle}
                           </p>
                         </div>
-                        <ArrowUpRight className="h-4 w-4 text-ash transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" aria-hidden="true" />
+                        <ArrowUpRight className="h-4 w-4 text-violet transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-soft" aria-hidden="true" />
                       </a>
                     </li>
                   ))}
@@ -302,7 +302,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                     <h4 className="mt-4 font-serif text-3xl text-ivory">
                       Enquiry received.
                     </h4>
-                    <p className="mt-3 text-[15px] leading-[1.75] text-bone/80">
+                    <p className="mt-3 text-[15px] leading-[1.75] text-bone">
                       {feedbackMessage}
                     </p>
                     {submittedEmail ? (
@@ -340,7 +340,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                       <div>
                         <label
                           htmlFor="contact-name"
-                          className="block font-mono text-[10px] uppercase tracking-[0.22em] text-ash"
+                          className="block font-mono text-[10px] uppercase tracking-[0.22em] text-bone"
                         >
                           Name <span className="text-gold">*</span>
                         </label>
@@ -358,7 +358,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           value={fields.name}
                           onChange={handleFieldChange("name")}
                           placeholder="Your name"
-                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-smoke focus:outline-none disabled:opacity-50 ${
+                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
                             errors.name
                               ? "border-gold focus:border-gold-soft"
                               : "border-ivory/15 focus:border-gold"
@@ -378,7 +378,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                       <div>
                         <label
                           htmlFor="contact-email"
-                          className="block font-mono text-[10px] uppercase tracking-[0.22em] text-ash"
+                          className="block font-mono text-[10px] uppercase tracking-[0.22em] text-bone"
                         >
                           Email <span className="text-gold">*</span>
                         </label>
@@ -396,7 +396,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           value={fields.email}
                           onChange={handleFieldChange("email")}
                           placeholder="you@example.com"
-                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-smoke focus:outline-none disabled:opacity-50 ${
+                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
                             errors.email
                               ? "border-gold focus:border-gold-soft"
                               : "border-ivory/15 focus:border-gold"
@@ -417,7 +417,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                     <div className="mt-6">
                       <label
                         htmlFor="contact-subject"
-                        className="block font-mono text-[10px] uppercase tracking-[0.22em] text-ash"
+                        className="block font-mono text-[10px] uppercase tracking-[0.22em] text-bone"
                       >
                         Subject <span className="text-gold">*</span>
                       </label>
@@ -434,7 +434,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         value={fields.subject}
                         onChange={handleFieldChange("subject")}
                         placeholder="Business website, e-commerce store, landing page..."
-                        className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-smoke focus:outline-none disabled:opacity-50 ${
+                        className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
                           errors.subject
                             ? "border-gold focus:border-gold-soft"
                             : "border-ivory/15 focus:border-gold"
@@ -454,7 +454,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                     <div className="mt-6">
                       <label
                         htmlFor="contact-message"
-                        className="block font-mono text-[10px] uppercase tracking-[0.22em] text-ash"
+                        className="block font-mono text-[10px] uppercase tracking-[0.22em] text-bone"
                       >
                         Message <span className="text-gold">*</span>
                       </label>
@@ -471,7 +471,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         value={fields.message}
                         onChange={handleFieldChange("message")}
                         placeholder="Tell me about your project..."
-                        className={`mt-2 w-full resize-none border-b bg-transparent py-3 text-sm text-ivory placeholder:text-smoke focus:outline-none disabled:opacity-50 ${
+                        className={`mt-2 w-full resize-none border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
                           errors.message
                             ? "border-gold focus:border-gold-soft"
                             : "border-ivory/15 focus:border-gold"

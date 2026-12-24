@@ -27,7 +27,7 @@ export function Footer() {
             <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">
               {PROFILE.role}
             </p>
-            <p className="chrome-text mt-3 font-serif text-[clamp(3.2rem,9.5vw,6.8rem)] font-light leading-[0.88] tracking-[-0.03em]">
+            <p className="mt-3 font-serif text-[clamp(3.2rem,9.5vw,6.8rem)] font-light leading-[0.88] tracking-[-0.03em] text-ivory">
               {PROFILE.name}
             </p>
           </div>
@@ -75,7 +75,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/80 transition-colors hover:text-gold"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-violet transition-colors hover:text-gold-soft"
                 >
                   <span>{social.label}</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

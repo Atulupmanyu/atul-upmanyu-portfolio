@@ -25,7 +25,7 @@ export function SectionHeading({
       <h2 className="font-serif text-[clamp(2.85rem,6.4vw,5.6rem)] font-light leading-[0.92] tracking-[-0.025em] text-ivory">
         {title}{" "}
         {accent ? (
-          <em className="chrome-text font-serif font-normal italic">
+          <em className="font-serif font-normal italic text-gold">
             {accent}
           </em>
         ) : null}

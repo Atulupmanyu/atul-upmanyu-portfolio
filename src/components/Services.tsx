@@ -22,7 +22,7 @@ export function Services() {
       {/* Subtle floating 3D liquid silver Möbius wave backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[30rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 opacity-40"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[30rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 opacity-26"
       >
         <div className="sculpture-float relative h-full w-full">
           <Image
@@ -107,7 +107,7 @@ export function Services() {
                   <h3 className="font-serif text-[2.15rem] font-light leading-[1.04] tracking-[-0.02em] text-ivory transition-colors duration-300 group-hover:text-gold-soft">
                     {service.title}
                   </h3>
-                  <p className="mt-3.5 text-sm leading-[1.78] text-ash transition-colors duration-300 group-hover:text-bone/85">
+                  <p className="mt-3.5 text-sm leading-[1.78] text-bone">
                     {service.description}
                   </p>
                 </div>

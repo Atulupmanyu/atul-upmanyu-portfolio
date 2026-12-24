@@ -62,12 +62,12 @@ export function LaunchOffer() {
 
                 <h2 className="font-serif text-[clamp(2.2rem,4.6vw,3.6rem)] font-light leading-[1] tracking-[-0.02em] text-ivory">
                   {LAUNCH_OFFER.headline}{" "}
-                  <em className="chrome-text font-serif font-normal italic">
+                  <em className="font-serif font-normal italic text-gold">
                     {LAUNCH_OFFER.headlineAccent}
                   </em>
                 </h2>
 
-                <p className="mt-4 max-w-2xl text-[15px] leading-[1.78] text-bone/85 sm:text-base">
+                <p className="mt-4 max-w-2xl text-[15px] leading-[1.78] text-bone sm:text-base">
                   {LAUNCH_OFFER.description}
                 </p>
 
@@ -82,7 +82,7 @@ export function LaunchOffer() {
                   {LAUNCH_OFFER.highlights.map((item) => (
                     <li
                       key={item}
-                      className="border border-silver/15 bg-surface/55 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone/90"
+                      className="border border-silver/20 bg-surface/80 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone"
                     >
                       {item}
                     </li>

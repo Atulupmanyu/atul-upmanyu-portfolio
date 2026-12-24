@@ -39,20 +39,20 @@ export function Hero() {
         className="architectural-grid pointer-events-none absolute inset-0"
       />
 
-      {/* Layered violet & electric-blue ambient radial glows */}
+      {/* Layered violet & electric-blue ambient radial glows (softened for text focus) */}
       <div
         aria-hidden="true"
-        className="studio-light pointer-events-none absolute -top-28 right-[-8%] h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.22)_0%,rgba(59,130,246,0.1)_40%,transparent_72%)] blur-3xl"
+        className="studio-light pointer-events-none absolute -top-28 right-[-8%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.13)_0%,rgba(59,130,246,0.06)_42%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-16%] left-[-10%] h-[30rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14)_0%,rgba(139,92,246,0.05)_45%,transparent_75%)] blur-3xl"
+        className="pointer-events-none absolute bottom-[-16%] left-[-10%] h-[28rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.09)_0%,rgba(139,92,246,0.035)_45%,transparent_75%)] blur-3xl"
       />
 
       {/* Subtle diagonal studio light beam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/4 h-[140%] w-64 rotate-[28deg] bg-gradient-to-b from-silver/[0.06] via-violet/[0.04] to-transparent blur-2xl"
+        className="pointer-events-none absolute -top-32 left-1/4 h-[140%] w-64 rotate-[28deg] bg-gradient-to-b from-silver/[0.035] via-violet/[0.025] to-transparent blur-2xl"
       />
 
       {/* Floating ambient starlight particles */}
@@ -61,20 +61,20 @@ export function Hero() {
           <span
             key={idx}
             style={{ top: p.top, left: p.left, animationDelay: p.delay }}
-            className={`particle-dot absolute rounded-full bg-gold-soft/75 ${p.size}`}
+            className={`particle-dot absolute rounded-full bg-gold-soft/55 ${p.size}`}
           />
         ))}
       </div>
 
-      {/* Subtle orbital rings behind sculpture */}
+      {/* Subtle orbital rings pushed right for breathing space around headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-[-12%] hidden h-[44rem] w-[44rem] -translate-y-1/2 items-center justify-center lg:flex"
+        className="pointer-events-none absolute top-[52%] right-[-14%] hidden h-[38rem] w-[38rem] -translate-y-1/2 items-center justify-center lg:flex xl:right-[-8%]"
       >
         <svg
           viewBox="0 0 600 600"
           fill="none"
-          className="orbital-spin absolute h-full w-full opacity-35"
+          className="orbital-spin absolute h-full w-full opacity-22"
         >
           <circle
             cx="300"
@@ -95,7 +95,7 @@ export function Hero() {
         <svg
           viewBox="0 0 600 600"
           fill="none"
-          className="orbital-spin-reverse absolute h-[76%] w-[76%] opacity-30"
+          className="orbital-spin-reverse absolute h-[76%] w-[76%] opacity-18"
         >
           <ellipse
             cx="300"
@@ -108,11 +108,11 @@ export function Hero() {
         </svg>
       </div>
 
-      {/* Large Abstract 3D Liquid Chrome Sculpture */}
+      {/* Refined Abstract 3D Liquid Chrome Sculpture — softer, lighter, shifted right */}
       <motion.div
         aria-hidden="true"
         style={shouldReduceMotion ? undefined : { y: sculptureY }}
-        className="pointer-events-none absolute top-1/2 right-[-18%] h-[28rem] w-[42rem] -translate-y-1/2 opacity-55 sm:right-[-12%] sm:h-[34rem] sm:w-[52rem] sm:opacity-75 lg:right-[-8%] lg:h-[40rem] lg:w-[62rem] lg:opacity-95"
+        className="pointer-events-none absolute top-[56%] right-[-28%] h-[21rem] w-[32rem] -translate-y-1/2 opacity-30 sm:top-[54%] sm:right-[-20%] sm:h-[27rem] sm:w-[40rem] sm:opacity-44 lg:top-[52%] lg:right-[-11%] lg:h-[33rem] lg:w-[49rem] lg:opacity-62 xl:right-[-5%]"
       >
         <div className="sculpture-float relative h-full w-full">
           <Image
@@ -121,11 +121,17 @@ export function Hero() {
             fill
             preload
             fetchPriority="high"
-            sizes="(max-width: 768px) 680px, 1000px"
-            className="chrome-blend object-contain"
+            sizes="(max-width: 640px) 512px, (max-width: 1024px) 640px, 784px"
+            className="chrome-blend object-contain brightness-[0.82] contrast-[0.92] saturate-[0.82]"
           />
         </div>
       </motion.div>
+
+      {/* Dark text-protection scrim keeping headline the unmistakable focal point */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-obsidian/96 via-obsidian/78 to-obsidian/18"
+      />
 
       {/* Main Content */}
       <motion.div
@@ -149,14 +155,14 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.88, delay: 0.08, ease: EDITORIAL_EASE }}
-          className="max-w-4xl font-serif text-[clamp(3.15rem,8.4vw,6.8rem)] font-light leading-[0.9] tracking-[-0.03em] text-ivory drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+          className="max-w-4xl font-serif text-[clamp(3.15rem,8.4vw,6.8rem)] font-light leading-[0.9] tracking-[-0.03em] text-ivory drop-shadow-[0_10px_28px_rgba(0,0,0,0.75)]"
         >
           I Build{" "}
-          <em className="chrome-text font-serif font-normal italic">
+          <em className="font-serif font-normal italic text-gold">
             Modern Websites
           </em>{" "}
           That Help Businesses{" "}
-          <em className="chrome-text font-serif font-normal italic">Grow.</em>
+          <em className="font-serif font-normal italic text-gold">Grow.</em>
         </motion.h1>
 
         <motion.div
@@ -171,7 +177,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.72, delay: 0.26, ease: EDITORIAL_EASE }}
-          className="mt-6 max-w-xl text-[15px] leading-[1.82] text-bone/85 sm:text-[17px]"
+          className="mt-6 max-w-xl text-[15px] leading-[1.82] text-bone sm:text-[17px]"
         >
           {PROFILE.heroIntro}
         </motion.p>
@@ -204,7 +210,7 @@ export function Hero() {
           </a>
           <a
             href="#contact"
-            className="gold-link inline-flex min-h-[44px] items-center justify-center px-1 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/85 transition-colors hover:text-ivory sm:justify-start"
+            className="gold-link inline-flex min-h-[44px] items-center justify-center px-1 font-mono text-[10px] uppercase tracking-[0.22em] text-violet transition-colors hover:text-gold-soft sm:justify-start"
           >
             Let&apos;s Work Together
           </a>

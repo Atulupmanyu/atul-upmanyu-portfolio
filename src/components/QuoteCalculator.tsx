@@ -361,7 +361,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                   <h3 className="mt-4 font-serif text-3xl font-light text-ivory sm:text-4xl">
                     Thank you, {details.name.trim() || "friend"}.
                   </h3>
-                  <p className="mt-3 max-w-xl text-[15px] leading-[1.8] text-bone/80">
+                  <p className="mt-3 max-w-xl text-[15px] leading-[1.8] text-bone">
                     {feedbackMessage}
                   </p>
                   <div className="mt-6 border-t border-ivory/10 pt-5 font-mono text-[11px] text-ash">
@@ -655,7 +655,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                           <div>
                             <label
                               htmlFor="quote-description"
-                              className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ash"
+                              className="block font-mono text-[10px] uppercase tracking-[0.2em] text-bone"
                             >
                               Project Description{" "}
                               <span className="text-gold">*</span>
@@ -672,7 +672,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                                   : undefined
                               }
                               placeholder="What does your business do, and what should this website achieve?"
-                              className={`mt-2 w-full resize-none border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-smoke focus:outline-none ${
+                              className={`mt-2 w-full resize-none border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-ash focus:outline-none ${
                                 errors.description
                                   ? "border-gold"
                                   : "border-ivory/15 focus:border-gold"
@@ -692,7 +692,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                           <div>
                             <label
                               htmlFor="quote-timeline"
-                              className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ash"
+                              className="block font-mono text-[10px] uppercase tracking-[0.2em] text-bone"
                             >
                               Expected Timeline{" "}
                               <span className="text-gold">*</span>
@@ -719,7 +719,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                             <div>
                               <label
                                 htmlFor="quote-name"
-                                className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ash"
+                                className="block font-mono text-[10px] uppercase tracking-[0.2em] text-bone"
                               >
                                 Name <span className="text-gold">*</span>
                               </label>
@@ -734,7 +734,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                                   errors.name ? "quote-name-error" : undefined
                                 }
                                 placeholder="Your full name"
-                                className={`mt-2 w-full border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-smoke focus:outline-none ${
+                                className={`mt-2 w-full border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-ash focus:outline-none ${
                                   errors.name
                                     ? "border-gold"
                                     : "border-ivory/15 focus:border-gold"
@@ -754,7 +754,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                             <div>
                               <label
                                 htmlFor="quote-email"
-                                className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ash"
+                                className="block font-mono text-[10px] uppercase tracking-[0.2em] text-bone"
                               >
                                 Email <span className="text-gold">*</span>
                               </label>
@@ -769,7 +769,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                                   errors.email ? "quote-email-error" : undefined
                                 }
                                 placeholder="you@example.com"
-                                className={`mt-2 w-full border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-smoke focus:outline-none ${
+                                className={`mt-2 w-full border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-ash focus:outline-none ${
                                   errors.email
                                     ? "border-gold"
                                     : "border-ivory/15 focus:border-gold"
@@ -790,7 +790,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                           <div>
                             <label
                               htmlFor="quote-phone"
-                              className="block font-mono text-[10px] uppercase tracking-[0.2em] text-ash"
+                              className="block font-mono text-[10px] uppercase tracking-[0.2em] text-bone"
                             >
                               Phone / WhatsApp{" "}
                               <span className="text-smoke">(Optional)</span>
@@ -806,7 +806,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                                 errors.phone ? "quote-phone-error" : undefined
                               }
                               placeholder="+91 ..."
-                              className={`mt-2 w-full border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-smoke focus:outline-none ${
+                              className={`mt-2 w-full border-b bg-transparent py-2.5 text-sm text-ivory placeholder:text-ash focus:outline-none ${
                                 errors.phone
                                   ? "border-gold"
                                   : "border-ivory/15 focus:border-gold"
@@ -896,7 +896,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                             <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">
                               Description
                             </dt>
-                            <dd className="mt-1.5 text-sm leading-relaxed text-bone/85">
+                            <dd className="mt-1.5 text-sm leading-relaxed text-bone">
                               {details.description}
                             </dd>
                           </div>
@@ -998,7 +998,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                 Tailored to your business &amp; budget.
               </p>
 
-              <p className="mt-3 text-xs leading-relaxed text-ash">
+              <p className="mt-3 text-xs leading-relaxed text-bone">
                 Have an idea in mind? Let&apos;s discuss your requirements and
                 find the right solution for your business.
               </p>
@@ -1033,7 +1033,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                       selectedFeatures.map((feature) => (
                         <span
                           key={feature.id}
-                          className="border border-ivory/10 bg-obsidian/60 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-bone/90"
+                          className="border border-silver/20 bg-surface/85 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-ivory"
                         >
                           {feature.label}
                         </span>
@@ -1057,7 +1057,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                   href={LAUNCH_OFFER.secondaryCtaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-ivory/14 bg-transparent px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ash transition-colors hover:border-gold/50 hover:text-gold"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-violet/45 bg-surface/75 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory transition-colors hover:border-violet hover:bg-violet/15 hover:text-gold-soft"
                 >
                   <span>Message on Instagram</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
