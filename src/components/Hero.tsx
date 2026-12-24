@@ -1,10 +1,20 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "./Reveal";
+
+const PARTICLES = [
+  { top: "18%", left: "12%", delay: "0s", size: "h-1 w-1" },
+  { top: "28%", left: "48%", delay: "2.1s", size: "h-1 w-1" },
+  { top: "64%", left: "8%", delay: "4.3s", size: "h-1.5 w-1.5" },
+  { top: "76%", left: "58%", delay: "1.4s", size: "h-1 w-1" },
+  { top: "16%", left: "84%", delay: "3.2s", size: "h-1.5 w-1.5" },
+  { top: "52%", left: "92%", delay: "5.0s", size: "h-1 w-1" },
+];
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -14,14 +24,14 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const spotlightY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const sculptureY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 22]);
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="film-grain relative overflow-hidden bg-obsidian pt-28 pb-14 text-ivory sm:pt-32 sm:pb-16 md:pt-38 md:pb-20"
+      className="film-grain relative flex min-h-[92svh] flex-col justify-between overflow-hidden bg-obsidian pt-28 pb-14 text-ivory sm:pt-32 md:pt-36 md:pb-16"
     >
       {/* Masked architectural grid */}
       <div
@@ -29,133 +39,186 @@ export function Hero() {
         className="architectural-grid pointer-events-none absolute inset-0"
       />
 
-      {/* Atmospheric volumetric champagne spotlight */}
-      <motion.div
-        aria-hidden="true"
-        style={shouldReduceMotion ? undefined : { y: spotlightY }}
-        className="studio-light pointer-events-none absolute -top-40 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,171,116,0.14)_0%,rgba(200,171,116,0.045)_38%,transparent_72%)] blur-3xl"
-      />
-
-      {/* Secondary cool-ivory edge sheen for studio depth */}
+      {/* Layered violet & electric-blue ambient radial glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(244,240,232,0.05)_0%,transparent_72%)] blur-2xl"
+        className="studio-light pointer-events-none absolute -top-28 right-[-8%] h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.22)_0%,rgba(59,130,246,0.1)_40%,transparent_72%)] blur-3xl"
       />
-
-      {/* Soft blend into Launch Offer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian to-transparent"
+        className="pointer-events-none absolute bottom-[-16%] left-[-10%] h-[30rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14)_0%,rgba(139,92,246,0.05)_45%,transparent_75%)] blur-3xl"
       />
 
-      {/* Subtle frame ticks */}
+      {/* Subtle diagonal studio light beam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none mx-auto hidden max-w-6xl px-8 lg:block"
-      >
-        <div className="relative">
-          <span className="absolute -top-4 left-0 h-4 w-4 border-t border-l border-gold/30" />
-          <span className="absolute -top-4 right-0 h-4 w-4 border-t border-r border-gold/30" />
-        </div>
+        className="pointer-events-none absolute -top-32 left-1/4 h-[140%] w-64 rotate-[28deg] bg-gradient-to-b from-silver/[0.06] via-violet/[0.04] to-transparent blur-2xl"
+      />
+
+      {/* Floating ambient starlight particles */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
+        {PARTICLES.map((p, idx) => (
+          <span
+            key={idx}
+            style={{ top: p.top, left: p.left, animationDelay: p.delay }}
+            className={`particle-dot absolute rounded-full bg-gold-soft/75 ${p.size}`}
+          />
+        ))}
       </div>
 
+      {/* Subtle orbital rings behind sculpture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-[-12%] hidden h-[44rem] w-[44rem] -translate-y-1/2 items-center justify-center lg:flex"
+      >
+        <svg
+          viewBox="0 0 600 600"
+          fill="none"
+          className="orbital-spin absolute h-full w-full opacity-35"
+        >
+          <circle
+            cx="300"
+            cy="300"
+            r="260"
+            stroke="url(#hero-orbit-1)"
+            strokeWidth="0.9"
+            strokeDasharray="6 10"
+          />
+          <defs>
+            <linearGradient id="hero-orbit-1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#8b5cf6" />
+              <stop offset="50%" stopColor="#e2e6ff" />
+              <stop offset="100%" stopColor="#3b82f6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg
+          viewBox="0 0 600 600"
+          fill="none"
+          className="orbital-spin-reverse absolute h-[76%] w-[76%] opacity-30"
+        >
+          <ellipse
+            cx="300"
+            cy="300"
+            rx="280"
+            ry="150"
+            stroke="#c7d2fe"
+            strokeWidth="0.7"
+          />
+        </svg>
+      </div>
+
+      {/* Large Abstract 3D Liquid Chrome Sculpture */}
+      <motion.div
+        aria-hidden="true"
+        style={shouldReduceMotion ? undefined : { y: sculptureY }}
+        className="pointer-events-none absolute top-1/2 right-[-18%] h-[28rem] w-[42rem] -translate-y-1/2 opacity-55 sm:right-[-12%] sm:h-[34rem] sm:w-[52rem] sm:opacity-75 lg:right-[-8%] lg:h-[40rem] lg:w-[62rem] lg:opacity-95"
+      >
+        <div className="sculpture-float relative h-full w-full">
+          <Image
+            src="/images/hero-chrome.jpg"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(max-width: 768px) 680px, 1000px"
+            className="chrome-blend object-contain"
+          />
+        </div>
+      </motion.div>
+
+      {/* Main Content */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: copyY }}
-        className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8"
+        className="relative z-10 mx-auto my-auto w-full max-w-6xl px-5 sm:px-8"
       >
-        {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
-          className="mb-7 inline-flex items-center gap-3 border border-ivory/12 bg-surface/75 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.26em] text-bone backdrop-blur-md"
+          className="mb-7 inline-flex items-center gap-3 border border-silver/15 bg-surface/65 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.26em] text-bone backdrop-blur-xl"
         >
           <span
-            className="h-1.5 w-1.5 rotate-45 bg-gold"
+            className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-electric shadow-[0_0_8px_rgba(139,92,246,0.9)]"
             aria-hidden="true"
           />
           <span>{PROFILE.eyebrow}</span>
         </motion.div>
 
-        {/* Expressive oversized editorial headline */}
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.08, ease: EDITORIAL_EASE }}
-          className="max-w-5xl font-serif text-[clamp(3.15rem,8.4vw,6.9rem)] font-light leading-[0.9] tracking-[-0.03em] text-ivory"
+          transition={{ duration: 0.88, delay: 0.08, ease: EDITORIAL_EASE }}
+          className="max-w-4xl font-serif text-[clamp(3.15rem,8.4vw,6.8rem)] font-light leading-[0.9] tracking-[-0.03em] text-ivory drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
         >
           I Build{" "}
-          <em className="font-serif font-normal italic text-gold">
+          <em className="chrome-text font-serif font-normal italic">
             Modern Websites
-          </em>
-          <br className="hidden sm:block" /> That Help Businesses{" "}
-          <em className="font-serif font-normal italic text-gold-soft">
-            Grow.
-          </em>
+          </em>{" "}
+          That Help Businesses{" "}
+          <em className="chrome-text font-serif font-normal italic">Grow.</em>
         </motion.h1>
 
-        {/* Editorial divider rule */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.95, delay: 0.22, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.9, delay: 0.22, ease: EDITORIAL_EASE }}
           style={{ transformOrigin: "left center" }}
-          className="mt-8 h-px w-28 bg-gradient-to-r from-gold via-gold/50 to-transparent sm:w-40"
+          className="mt-8 h-px w-32 bg-gradient-to-r from-violet via-electric to-transparent sm:w-44"
         />
 
-        {/* Intro + CTAs side-by-side on large screens for tighter editorial rhythm */}
-        <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.26, ease: EDITORIAL_EASE }}
-            className="max-w-xl text-[15px] leading-[1.82] text-ash sm:text-[17px] lg:col-span-6"
-          >
-            {PROFILE.heroIntro}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.68, delay: 0.34, ease: EDITORIAL_EASE }}
-            className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:col-span-6 lg:justify-end"
-          >
-            <a
-              href="#quote"
-              className="btn-gold group inline-flex min-h-[50px] items-center justify-center gap-2.5 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
-            >
-              <span>Start an Enquiry</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-            <a
-              href="#project"
-              className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-ivory/18 bg-charcoal/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory backdrop-blur-md transition-all duration-300 hover:border-gold/55 hover:bg-surface hover:text-gold"
-            >
-              <span>View My Project</span>
-              <ArrowDown
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-            <a
-              href="#contact"
-              className="gold-link inline-flex min-h-[44px] items-center justify-center px-1 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/85 transition-colors hover:text-gold sm:justify-start"
-            >
-              Let&apos;s Work Together
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Bottom Studio Ledger Strip */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.85, delay: 0.44, ease: EDITORIAL_EASE }}
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-ivory/[0.08] pt-6 sm:grid-cols-4"
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.72, delay: 0.26, ease: EDITORIAL_EASE }}
+          className="mt-6 max-w-xl text-[15px] leading-[1.82] text-bone/85 sm:text-[17px]"
         >
+          {PROFILE.heroIntro}
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.68, delay: 0.34, ease: EDITORIAL_EASE }}
+          className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+        >
+          <a
+            href="#quote"
+            className="btn-gold group inline-flex min-h-[50px] items-center justify-center gap-2.5 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
+          >
+            <span>Start an Enquiry</span>
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+          <a
+            href="#project"
+            className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-silver/20 bg-surface/60 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory backdrop-blur-xl transition-all duration-300 hover:border-violet/60 hover:bg-surface-elevated/80 hover:text-gold-soft"
+          >
+            <span>View My Project</span>
+            <ArrowDown
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+          <a
+            href="#contact"
+            className="gold-link inline-flex min-h-[44px] items-center justify-center px-1 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/85 transition-colors hover:text-ivory sm:justify-start"
+          >
+            Let&apos;s Work Together
+          </a>
+        </motion.div>
+      </motion.div>
+
+      {/* Bottom Studio Ledger Strip */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.85, delay: 0.44, ease: EDITORIAL_EASE }}
+        className="relative z-10 mx-auto mt-14 w-full max-w-6xl px-5 sm:px-8"
+      >
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-silver/12 pt-6 sm:grid-cols-4">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-smoke">
               Focus
@@ -183,18 +246,18 @@ export function Hero() {
           <div className="flex items-end justify-start sm:justify-end">
             <a
               href="#project"
-              className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-ash transition-colors hover:text-gold"
+              className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-ash transition-colors hover:text-ivory"
             >
               <span>Scroll</span>
               <span
                 aria-hidden="true"
-                className="relative h-7 w-px overflow-hidden bg-ivory/15"
+                className="relative h-7 w-px overflow-hidden bg-silver/20"
               >
-                <span className="scroll-cue-line absolute inset-0 bg-gold" />
+                <span className="scroll-cue-line absolute inset-0 bg-gradient-to-b from-violet via-electric to-gold-soft" />
               </span>
             </a>
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );

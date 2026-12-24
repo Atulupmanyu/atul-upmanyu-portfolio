@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Globe, LayoutTemplate, ShoppingBag } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/portfolio";
@@ -16,12 +17,32 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden border-t border-ivory/[0.06] bg-obsidian py-20 text-ivory sm:py-24 md:py-30"
+      className="relative overflow-hidden bg-obsidian py-20 text-ivory sm:py-24 md:py-30"
     >
-      {/* Subtle architectural background lines */}
+      {/* Subtle floating 3D liquid silver Möbius wave backdrop */}
       <div
         aria-hidden="true"
-        className="architectural-grid pointer-events-none absolute inset-0 opacity-60"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[30rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 opacity-40"
+      >
+        <div className="sculpture-float relative h-full w-full">
+          <Image
+            src="/images/ambient-mobius.jpg"
+            alt=""
+            fill
+            sizes="830px"
+            className="chrome-blend object-contain"
+          />
+        </div>
+      </div>
+
+      {/* Soft violet & blue ambient radial glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.14)_0%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1/4 bottom-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
@@ -59,16 +80,16 @@ export function Services() {
                 }}
                 className="luxury-card group relative flex min-h-[290px] flex-col justify-between overflow-hidden p-7 sm:p-8"
               >
-                {/* Expanding top gold accent rule on hover */}
+                {/* Expanding top violet-blue-silver accent rule on hover */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-gold-deep via-gold to-gold-soft transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-violet via-electric to-gold-soft transition-transform duration-500 ease-out group-hover:scale-x-100"
                 />
 
                 {/* Giant ghosted serif backdrop numeral */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[8.5rem] font-light leading-none text-ivory/[0.025] transition-colors duration-500 group-hover:text-gold/[0.06]"
+                  className="pointer-events-none absolute -right-2 -top-6 select-none font-serif text-[8.5rem] font-light leading-none text-silver/[0.035] transition-colors duration-500 group-hover:text-violet/[0.1]"
                 >
                   {service.index}
                 </span>
@@ -77,7 +98,7 @@ export function Services() {
                   <span className="font-mono text-xs tracking-[0.22em] text-gold">
                     {service.index}
                   </span>
-                  <span className="flex h-10 w-10 items-center justify-center border border-ivory/12 bg-obsidian/70 text-gold transition-all duration-300 group-hover:border-gold/55 group-hover:bg-gold/10">
+                  <span className="flex h-10 w-10 items-center justify-center border border-silver/15 bg-obsidian/65 text-gold transition-all duration-300 group-hover:border-violet/60 group-hover:bg-violet/15 group-hover:text-gold-soft">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>

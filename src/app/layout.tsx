@@ -34,7 +34,7 @@ const spaceMono = Space_Mono({
 const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
-  themeColor: "#080807",
+  themeColor: "#06060a",
   width: "device-width",
   initialScale: 1,
 };

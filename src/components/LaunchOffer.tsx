@@ -10,40 +10,50 @@ export function LaunchOffer() {
     <section
       id="launch-offer"
       aria-label="Special Offer"
-      className="relative border-t border-ivory/[0.06] bg-obsidian py-12 text-ivory sm:py-14 md:py-16"
+      className="relative overflow-hidden bg-obsidian py-12 text-ivory sm:py-16 md:py-18"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* Layered soft background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.12)_0%,transparent_70%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.1)_0%,transparent_70%)] blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
-          className="relative border border-gold/25 bg-gradient-to-br from-surface-elevated/95 via-charcoal/95 to-obsidian p-1.5 sm:p-2"
+          className="relative bg-gradient-to-br from-violet/35 via-silver/15 to-electric/35 p-px shadow-[0_32px_90px_-36px_rgba(139,92,246,0.35)]"
         >
-          {/* Double-framed invitation card */}
-          <div className="relative overflow-hidden border border-ivory/[0.07] bg-obsidian/55 px-6 py-9 sm:px-10 sm:py-11 md:px-12 md:py-12">
+          {/* Translucent smoked glass inner panel */}
+          <div className="relative overflow-hidden bg-gradient-to-br from-surface-elevated/92 via-charcoal/90 to-obsidian/96 px-6 py-9 backdrop-blur-2xl sm:px-10 sm:py-11 md:px-12 md:py-12">
             {/* Corner architectural ticks */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-gold/55"
+              className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 border-t border-l border-gold/60"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-gold/55"
+              className="pointer-events-none absolute right-3 bottom-3 h-3.5 w-3.5 border-r border-b border-electric/60"
             />
 
-            {/* Soft warm spotlight */}
+            {/* Soft internal sheen */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(200,171,116,0.12)_0%,transparent_72%)] blur-2xl"
+              className="pointer-events-none absolute -top-24 right-0 h-72 w-80 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.18)_0%,rgba(59,130,246,0.08)_45%,transparent_72%)] blur-2xl"
             />
 
             <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="lg:col-span-7">
                 <div className="mb-5 flex flex-wrap items-center gap-3.5">
-                  <span className="inline-flex items-center gap-2 border border-gold/40 bg-gold/[0.08] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-gold-soft">
+                  <span className="inline-flex items-center gap-2 border border-violet/40 bg-violet/[0.12] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-gold-soft">
                     <span
-                      className="h-1.5 w-1.5 rotate-45 bg-gold"
+                      className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-electric shadow-[0_0_8px_rgba(139,92,246,0.85)]"
                       aria-hidden="true"
                     />
                     {LAUNCH_OFFER.availabilityLabel}
@@ -52,7 +62,7 @@ export function LaunchOffer() {
 
                 <h2 className="font-serif text-[clamp(2.2rem,4.6vw,3.6rem)] font-light leading-[1] tracking-[-0.02em] text-ivory">
                   {LAUNCH_OFFER.headline}{" "}
-                  <em className="font-serif font-normal italic text-gold">
+                  <em className="chrome-text font-serif font-normal italic">
                     {LAUNCH_OFFER.headlineAccent}
                   </em>
                 </h2>
@@ -72,7 +82,7 @@ export function LaunchOffer() {
                   {LAUNCH_OFFER.highlights.map((item) => (
                     <li
                       key={item}
-                      className="border border-ivory/10 bg-ivory/[0.025] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone/90"
+                      className="border border-silver/15 bg-surface/55 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone/90"
                     >
                       {item}
                     </li>
@@ -96,7 +106,7 @@ export function LaunchOffer() {
                   href={LAUNCH_OFFER.secondaryCtaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 border border-ivory/18 bg-obsidian/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:border-gold/55 hover:bg-surface hover:text-gold sm:w-auto lg:w-64"
+                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 border border-silver/20 bg-obsidian/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ivory backdrop-blur-md transition-all duration-300 hover:border-electric/60 hover:bg-surface hover:text-gold-soft sm:w-auto lg:w-64"
                 >
                   <span>{LAUNCH_OFFER.secondaryCtaLabel}</span>
                   <ArrowUpRight

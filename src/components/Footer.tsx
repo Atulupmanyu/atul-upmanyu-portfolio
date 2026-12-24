@@ -11,10 +11,14 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-ivory/[0.08] bg-void pt-16 pb-10 text-ivory sm:pt-22">
+    <footer className="relative overflow-hidden border-t border-silver/12 bg-void pt-16 pb-10 text-ivory sm:pt-22">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/60 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-48 w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.12)_0%,rgba(59,130,246,0.06)_45%,transparent_75%)] blur-3xl"
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -23,7 +27,7 @@ export function Footer() {
             <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">
               {PROFILE.role}
             </p>
-            <p className="mt-3 font-serif text-[clamp(3.2rem,9.5vw,6.8rem)] font-light leading-[0.86] tracking-[-0.03em] text-ivory">
+            <p className="chrome-text mt-3 font-serif text-[clamp(3.2rem,9.5vw,6.8rem)] font-light leading-[0.88] tracking-[-0.03em]">
               {PROFILE.name}
             </p>
           </div>

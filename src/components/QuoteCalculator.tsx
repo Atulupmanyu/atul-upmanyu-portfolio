@@ -246,11 +246,19 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
   return (
     <section
       id="quote"
-      className="film-grain relative border-t border-ivory/[0.06] bg-charcoal py-18 text-ivory sm:py-22 md:py-26"
+      className="film-grain relative overflow-hidden bg-charcoal py-20 text-ivory sm:py-24 md:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-gold/[0.045] blur-3xl"
+        className="architectural-grid pointer-events-none absolute inset-0 opacity-50"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16)_0%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14)_0%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
@@ -309,7 +317,7 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
                     animate={{ scaleX: progressPercent / 100 }}
                     transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
                     style={{ transformOrigin: "left center" }}
-                    className="h-full w-full bg-gold"
+                    className="h-full w-full bg-gradient-to-r from-violet via-electric to-gold-soft"
                   />
                 </div>
 

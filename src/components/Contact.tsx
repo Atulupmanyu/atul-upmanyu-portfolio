@@ -173,11 +173,15 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
   return (
     <section
       id="contact"
-      className="film-grain relative overflow-hidden border-t border-ivory/[0.06] bg-obsidian py-20 text-ivory sm:py-24 md:py-30"
+      className="film-grain relative overflow-hidden bg-obsidian py-20 text-ivory sm:py-24 md:py-30"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(200,171,116,0.08)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -top-16 right-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.15)_0%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_72%)] blur-3xl"
       />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-12">
@@ -271,7 +275,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
               <div className="luxury-card relative overflow-hidden p-6 sm:p-8">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/65 to-transparent"
                 />
 
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-3">

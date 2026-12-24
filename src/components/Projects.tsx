@@ -33,12 +33,16 @@ export function Projects() {
   return (
     <section
       id="project"
-      className="film-grain relative overflow-hidden border-t border-ivory/[0.06] bg-charcoal py-20 text-ivory sm:py-24 md:py-30"
+      className="film-grain relative overflow-hidden bg-charcoal py-20 text-ivory sm:py-24 md:py-30"
     >
-      {/* Restrained studio halo behind KLOTHÉ KÜHL showcase */}
+      {/* Layered studio purple-blue backlight behind showcase */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 h-[34rem] w-[54rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,171,116,0.09)_0%,rgba(200,171,116,0.02)_48%,transparent_76%)] blur-3xl"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.16)_0%,rgba(59,130,246,0.09)_42%,transparent_74%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="architectural-grid pointer-events-none absolute inset-0 opacity-65"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
@@ -49,9 +53,9 @@ export function Projects() {
             title="KLOTHÉ"
             accent="KÜHL."
           />
-          <span className="inline-flex w-fit items-center gap-2.5 border border-gold/35 bg-gold/[0.07] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-soft">
+          <span className="inline-flex w-fit items-center gap-2.5 border border-electric/35 bg-electric/[0.08] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-soft backdrop-blur-md">
             <span
-              className="h-1.5 w-1.5 rounded-full bg-gold"
+              className="h-1.5 w-1.5 rounded-full bg-electric shadow-[0_0_8px_rgba(59,130,246,0.9)]"
               aria-hidden="true"
             />
             Live Demo
@@ -66,9 +70,10 @@ export function Projects() {
           transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
           className="luxury-card group relative overflow-hidden p-4 sm:p-6 md:p-9"
         >
+          {/* Top chrome-violet specular line */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/55 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/70 to-transparent"
           />
 
           {/* Outer pedestal frame + cinematic parallax preview */}
@@ -77,13 +82,13 @@ export function Projects() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${FEATURED_PROJECT.title} live preview`}
-            className="block overflow-hidden border border-ivory/[0.12] bg-void shadow-[0_36px_90px_-34px_rgba(0,0,0,0.95)] transition-colors duration-500 group-hover:border-gold/40"
+            className="block overflow-hidden border border-silver/15 bg-void shadow-[0_40px_100px_-34px_rgba(0,0,0,0.95)] transition-colors duration-500 group-hover:border-violet/45"
           >
-            <div className="flex items-center justify-between border-b border-ivory/[0.08] bg-surface px-4 py-3">
+            <div className="flex items-center justify-between border-b border-silver/10 bg-surface/95 px-4 py-3">
               <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-ivory/15" />
-                <span className="h-2 w-2 rounded-full bg-ivory/15" />
-                <span className="h-2 w-2 rounded-full bg-gold/60" />
+                <span className="h-2 w-2 rounded-full bg-silver/25" />
+                <span className="h-2 w-2 rounded-full bg-violet/60" />
+                <span className="h-2 w-2 rounded-full bg-electric/70" />
               </div>
               <span className="truncate px-3 font-mono text-[10px] tracking-[0.16em] text-ash">
                 klothe-kuhl-store.vercel.app
@@ -97,7 +102,7 @@ export function Projects() {
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <motion.div
                 style={shouldReduceMotion ? undefined : { y: imageY }}
-                className="relative h-[112%] w-full -top-[6%]"
+                className="relative -top-[6%] h-[112%] w-full"
               >
                 <Image
                   src={FEATURED_PROJECT.imageSrc}
@@ -106,36 +111,33 @@ export function Projects() {
                   preload
                   fetchPriority="high"
                   sizes="(max-width: 1152px) 100vw, 1100px"
-                  className="object-cover brightness-[0.9] contrast-[1.06] saturate-[0.9] transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"
+                  className="object-cover brightness-[0.92] contrast-[1.06] saturate-[0.92] transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"
                 />
               </motion.div>
 
-              {/* Subtle cinematic edge vignette */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/70 via-transparent to-void/15" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/15" />
 
-              {/* Hover corner registration ticks */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4 left-4 h-5 w-5 border-t border-l border-gold/65 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute top-4 left-4 h-5 w-5 border-t border-l border-gold-soft/75 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 bottom-4 h-5 w-5 border-r border-b border-gold/65 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute right-4 bottom-4 h-5 w-5 border-r border-b border-electric/80 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               />
 
-              {/* Subtle floating caption on desktop */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-between p-6 md:flex">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/80">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/85">
                   Editorial Storefront · {FEATURED_PROJECT.index}
                 </span>
-                <span className="border border-gold/40 bg-void/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft backdrop-blur-md transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-obsidian">
+                <span className="border border-silver/30 bg-void/65 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft backdrop-blur-md transition-colors duration-300 group-hover:border-violet group-hover:bg-ivory group-hover:text-obsidian">
                   Open Live Demo ↗
                 </span>
               </div>
             </div>
           </a>
 
-          {/* Editorial metadata & strong conversion CTA */}
+          {/* Editorial metadata & CTA */}
           <div className="mt-8 grid grid-cols-1 gap-8 md:mt-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
@@ -152,7 +154,7 @@ export function Projects() {
                 {FEATURED_PROJECT.technologies.map((tech) => (
                   <li
                     key={tech}
-                    className="border border-ivory/10 bg-obsidian/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ash"
+                    className="border border-silver/15 bg-obsidian/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ash"
                   >
                     {tech}
                   </li>
@@ -174,7 +176,7 @@ export function Projects() {
               <button
                 type="button"
                 onClick={handleCopyUrl}
-                className="inline-flex min-h-[50px] items-center justify-center gap-2 border border-ivory/16 bg-obsidian/55 px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-bone transition-colors hover:border-gold/55 hover:text-gold"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 border border-silver/18 bg-obsidian/60 px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-bone backdrop-blur-md transition-colors hover:border-violet/55 hover:text-gold-soft"
               >
                 {copied ? (
                   <>
@@ -191,7 +193,7 @@ export function Projects() {
             </div>
           </div>
 
-          <LineReveal className="mt-8 bg-ivory/[0.08]" />
+          <LineReveal className="mt-8 bg-silver/12" />
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-smoke">
