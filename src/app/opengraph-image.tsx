@@ -18,12 +18,12 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#06060A",
+          backgroundColor: "#06080C",
           backgroundImage:
-            "radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.28), transparent 46%), radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.22), transparent 48%)",
+            "radial-gradient(circle at 82% 20%, rgba(56, 217, 245, 0.22), transparent 46%), radial-gradient(circle at 18% 82%, rgba(165, 233, 255, 0.16), transparent 48%)",
           padding: "72px",
-          color: "#F5F5FA",
-          border: "1px solid rgba(182, 156, 255, 0.28)",
+          color: "#F5F9FC",
+          border: "1px solid rgba(216, 226, 236, 0.2)",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
             fontSize: 18,
             letterSpacing: "0.24em",
             textTransform: "uppercase",
-            color: "#B69CFF",
+            color: "#38D9F5",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -47,18 +47,18 @@ export default function OpenGraphImage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: "1px solid rgba(167, 139, 250, 0.65)",
+                border: "1px solid rgba(56, 217, 245, 0.55)",
                 fontFamily: "Georgia, serif",
                 fontSize: 20,
                 letterSpacing: "0em",
-                color: "#F5F4F8",
+                color: "#F5F9FC",
               }}
             >
               AU
             </div>
             <span>Atul Upmanyu</span>
           </div>
-          <span style={{ color: "#A5A5B8" }}>JIIT · CSE</span>
+          <span style={{ color: "#A3B1C2" }}>JIIT · CSE</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
@@ -69,13 +69,13 @@ export default function OpenGraphImage() {
               fontSize: 76,
               lineHeight: 1.04,
               letterSpacing: "-0.025em",
-              color: "#F5F4F8",
+              color: "#F5F9FC",
             }}
           >
             <span>Modern Websites That</span>
             <div style={{ display: "flex", gap: 18, alignItems: "baseline" }}>
               <span>Help Businesses</span>
-              <span style={{ fontStyle: "italic", color: "#B69CFF" }}>
+              <span style={{ fontStyle: "italic", color: "#38D9F5" }}>
                 Grow.
               </span>
             </div>
@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
               display: "flex",
               fontFamily: "sans-serif",
               fontSize: 24,
-              color: "#D1D3DF",
+              color: "#D6DEE8",
             }}
           >
             Web Developer · Business Websites · E-Commerce · Landing Pages
@@ -97,16 +97,16 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(212, 216, 232, 0.14)",
+            borderTop: "1px solid rgba(216, 226, 236, 0.14)",
             paddingTop: 28,
             fontFamily: "sans-serif",
             fontSize: 17,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#A5A7BC",
+            color: "#A3B1C2",
           }}
         >
-          <span style={{ color: "#B69CFF" }}>Featured: KLOTHÉ KÜHL</span>
+          <span style={{ color: "#A5E9FF" }}>Featured: KLOTHÉ KÜHL</span>
           <span>atulupmanyu478@gmail.com</span>
         </div>
       </div>

@@ -12,14 +12,14 @@ export function LaunchOffer() {
       aria-label="Special Offer"
       className="relative overflow-hidden bg-obsidian py-12 text-ivory sm:py-16 md:py-18"
     >
-      {/* Layered soft background glow */}
+      {/* Soft cyan & ice-blue ambient background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.12)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(56,217,245,0.1)_0%,transparent_70%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.1)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-1/2 right-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.08)_0%,transparent_70%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
@@ -28,7 +28,7 @@ export function LaunchOffer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
-          className="relative bg-gradient-to-br from-violet/35 via-silver/15 to-electric/35 p-px shadow-[0_32px_90px_-36px_rgba(139,92,246,0.35)]"
+          className="relative bg-gradient-to-br from-gold/35 via-silver/20 to-electric/35 p-px shadow-[0_32px_90px_-36px_rgba(56,217,245,0.22)]"
         >
           {/* Translucent smoked glass inner panel */}
           <div className="relative overflow-hidden bg-gradient-to-br from-surface-elevated/92 via-charcoal/90 to-obsidian/96 px-6 py-9 backdrop-blur-2xl sm:px-10 sm:py-11 md:px-12 md:py-12">
@@ -45,7 +45,7 @@ export function LaunchOffer() {
             {/* Soft internal sheen */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 right-0 h-72 w-80 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.18)_0%,rgba(59,130,246,0.08)_45%,transparent_72%)] blur-2xl"
+              className="pointer-events-none absolute -top-24 right-0 h-72 w-80 rounded-full bg-[radial-gradient(circle,rgba(56,217,245,0.13)_0%,rgba(165,233,255,0.06)_45%,transparent_72%)] blur-2xl"
             />
 
             <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
@@ -53,7 +53,7 @@ export function LaunchOffer() {
                 <div className="mb-5 flex flex-wrap items-center gap-3.5">
                   <span className="inline-flex items-center gap-2 border border-violet/40 bg-violet/[0.12] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-gold-soft">
                     <span
-                      className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-electric shadow-[0_0_8px_rgba(139,92,246,0.85)]"
+                      className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(56,217,245,0.85)]"
                       aria-hidden="true"
                     />
                     {LAUNCH_OFFER.availabilityLabel}

@@ -254,11 +254,11 @@ export function QuoteCalculator({ formspreeFormId }: QuoteCalculatorProps = {}) 
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(56,217,245,0.11)_0%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute right-0 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.09)_0%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">

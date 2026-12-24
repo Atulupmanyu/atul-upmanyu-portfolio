@@ -39,14 +39,14 @@ export function Hero() {
         className="architectural-grid pointer-events-none absolute inset-0"
       />
 
-      {/* Layered violet & electric-blue ambient radial glows (softened for text focus) */}
+      {/* Soft cyan & ice-blue ambient radial glows */}
       <div
         aria-hidden="true"
-        className="studio-light pointer-events-none absolute -top-28 right-[-8%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.13)_0%,rgba(59,130,246,0.06)_42%,transparent_72%)] blur-3xl"
+        className="studio-light pointer-events-none absolute -top-28 right-[-8%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,rgba(56,217,245,0.11)_0%,rgba(165,233,255,0.05)_44%,transparent_74%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-16%] left-[-10%] h-[28rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.09)_0%,rgba(139,92,246,0.035)_45%,transparent_75%)] blur-3xl"
+        className="pointer-events-none absolute bottom-[-16%] left-[-10%] h-[28rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.07)_0%,rgba(56,217,245,0.03)_46%,transparent_75%)] blur-3xl"
       />
 
       {/* Subtle diagonal studio light beam */}
@@ -86,9 +86,9 @@ export function Hero() {
           />
           <defs>
             <linearGradient id="hero-orbit-1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#8b5cf6" />
-              <stop offset="50%" stopColor="#e2e6ff" />
-              <stop offset="100%" stopColor="#3b82f6" />
+              <stop offset="0%" stopColor="#38d9f5" />
+              <stop offset="50%" stopColor="#d8e2ec" />
+              <stop offset="100%" stopColor="#a5e9ff" />
             </linearGradient>
           </defs>
         </svg>
@@ -122,7 +122,7 @@ export function Hero() {
             preload
             fetchPriority="high"
             sizes="(max-width: 640px) 512px, (max-width: 1024px) 640px, 784px"
-            className="chrome-blend object-contain brightness-[0.82] contrast-[0.92] saturate-[0.82]"
+            className="chrome-blend object-contain"
           />
         </div>
       </motion.div>
@@ -145,7 +145,7 @@ export function Hero() {
           className="mb-7 inline-flex items-center gap-3 border border-silver/15 bg-surface/65 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.26em] text-bone backdrop-blur-xl"
         >
           <span
-            className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-violet to-electric shadow-[0_0_8px_rgba(139,92,246,0.9)]"
+            className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(56,217,245,0.8)]"
             aria-hidden="true"
           />
           <span>{PROFILE.eyebrow}</span>

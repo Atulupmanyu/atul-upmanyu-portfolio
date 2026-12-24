@@ -35,14 +35,14 @@ export function Services() {
         </div>
       </div>
 
-      {/* Soft violet & blue ambient radial glows */}
+      {/* Soft cyan & ice-blue ambient radial glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.14)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(56,217,245,0.1)_0%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-1/4 bottom-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute right-1/4 bottom-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.08)_0%,transparent_72%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">

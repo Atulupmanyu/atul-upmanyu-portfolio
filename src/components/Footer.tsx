@@ -18,7 +18,7 @@ export function Footer() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-48 w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.12)_0%,rgba(59,130,246,0.06)_45%,transparent_75%)] blur-3xl"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-48 w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,217,245,0.1)_0%,rgba(165,233,255,0.05)_45%,transparent_75%)] blur-3xl"
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">

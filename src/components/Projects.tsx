@@ -35,10 +35,10 @@ export function Projects() {
       id="project"
       className="film-grain relative overflow-hidden bg-charcoal py-20 text-ivory sm:py-24 md:py-30"
     >
-      {/* Layered studio purple-blue backlight behind showcase */}
+      {/* Soft cyan & ice-blue backlight behind showcase */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.16)_0%,rgba(59,130,246,0.09)_42%,transparent_74%)] blur-3xl"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-[38rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,217,245,0.12)_0%,rgba(165,233,255,0.06)_42%,transparent_74%)] blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -55,7 +55,7 @@ export function Projects() {
           />
           <span className="inline-flex w-fit items-center gap-2.5 border border-electric/35 bg-electric/[0.08] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-soft backdrop-blur-md">
             <span
-              className="h-1.5 w-1.5 rounded-full bg-electric shadow-[0_0_8px_rgba(59,130,246,0.9)]"
+              className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(56,217,245,0.85)]"
               aria-hidden="true"
             />
             Live Demo
