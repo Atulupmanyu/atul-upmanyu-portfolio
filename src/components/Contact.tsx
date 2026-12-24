@@ -173,8 +173,12 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
   return (
     <section
       id="contact"
-      className="film-grain relative border-t border-ivory/[0.06] bg-charcoal py-18 text-ivory sm:py-22 md:py-26"
+      className="film-grain relative overflow-hidden border-t border-ivory/[0.06] bg-obsidian py-20 text-ivory sm:py-24 md:py-30"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(200,171,116,0.08)_0%,transparent_72%)] blur-3xl"
+      />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-12">
           <SectionHeading
@@ -508,7 +512,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-gold px-7 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-obsidian transition-colors duration-300 hover:bg-gold-soft disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+                        className="btn-gold inline-flex min-h-[50px] w-full items-center justify-center gap-3 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                       >
                         {isSubmitting ? (
                           <>

@@ -17,15 +17,15 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal className={className}>
-      <div className="mb-5 flex items-center gap-3.5 font-mono text-[10px] uppercase tracking-[0.26em] sm:text-[11px]">
+      <div className="mb-5 flex items-center gap-3.5 font-mono text-[10px] uppercase tracking-[0.28em] sm:text-[11px]">
         <span className="text-gold">{index}</span>
-        <span className="inline-block h-px w-8 bg-gold/45" />
+        <span className="inline-block h-px w-10 bg-gradient-to-r from-gold/70 to-transparent" />
         <span className="text-ash">{eyebrow}</span>
       </div>
-      <h2 className="font-serif text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.94] tracking-[-0.025em] text-ivory">
+      <h2 className="font-serif text-[clamp(2.85rem,6.4vw,5.6rem)] font-light leading-[0.9] tracking-[-0.025em] text-ivory">
         {title}{" "}
         {accent ? (
-          <em className="font-serif italic text-gold">{accent}</em>
+          <em className="font-serif font-normal italic text-gold">{accent}</em>
         ) : null}
       </h2>
     </Reveal>

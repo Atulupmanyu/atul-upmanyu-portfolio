@@ -12,9 +12,12 @@ export interface LaunchOfferData {
   headline: string;
   headlineAccent: string;
   description: string;
+  supportingLine: string;
   highlights: string[];
-  ctaLabel: string;
-  ctaHref: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
 }
 
 export interface ProjectItem {
@@ -69,14 +72,18 @@ export const PROFILE: ProfileData = {
 
 export const LAUNCH_OFFER: LaunchOfferData = {
   eyebrow: "Special Launch Offer",
-  availabilityLabel: "Limited Availability",
-  headline: "Give Your Business the Website It",
-  headlineAccent: "Deserves.",
+  availabilityLabel: "Special Offer Available",
+  headline: "Get a Premium Website at an",
+  headlineAccent: "Attractive Price.",
   description:
-    "Special introductory pricing available for a limited number of new website projects.",
+    "Special offers are available for new website projects. Get a beautiful, modern website for your business at a price that fits your requirements and budget.",
+  supportingLine:
+    "Have an idea in mind? Let's discuss your requirements and find the right solution for your business.",
   highlights: ["Business Websites", "Landing Pages", "E-Commerce Websites"],
-  ctaLabel: "Discuss Your Project",
-  ctaHref: "#contact",
+  primaryCtaLabel: "Send an Enquiry",
+  primaryCtaHref: "#contact",
+  secondaryCtaLabel: "Message on Instagram",
+  secondaryCtaHref: "https://www.instagram.com/aurer_developer/",
 };
 
 export const FEATURED_PROJECT: ProjectItem = {

@@ -67,22 +67,30 @@ describe("Streamlined portfolio structure & data", () => {
     ]);
   });
 
-  it("renders Special Launch Offer copy, highlights, and Contact CTA without fake pricing", () => {
-    render(<LaunchOffer />);
-    expect(screen.getByText(/Special Launch Offer/i)).toBeInTheDocument();
-    expect(screen.getByText(/Limited Availability/i)).toBeInTheDocument();
+  it("renders Special Offer copy, CTAs, and zero monetary pricing", () => {
+    const { container } = render(<LaunchOffer />);
+    expect(screen.getByText(/Special Offer Available/i)).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: /Give Your Business the Website It Deserves\./i,
+        name: /Get a Premium Website at an Attractive Price\./i,
       })
     ).toBeInTheDocument();
     expect(screen.getByText(LAUNCH_OFFER.description)).toBeInTheDocument();
+    expect(screen.getByText(LAUNCH_OFFER.supportingLine)).toBeInTheDocument();
     for (const item of LAUNCH_OFFER.highlights) {
       expect(screen.getByText(item)).toBeInTheDocument();
     }
     expect(
-      screen.getByRole("link", { name: /Discuss Your Project/i })
+      screen.getByRole("link", { name: /Send an Enquiry/i })
     ).toHaveAttribute("href", "#contact");
+    const igLink = screen.getByRole("link", { name: /Message on Instagram/i });
+    expect(igLink).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/aurer_developer/"
+    );
+    expect(igLink).toHaveAttribute("target", "_blank");
+    expect(igLink).toHaveAttribute("rel", "noopener noreferrer");
+    expect(container.textContent).not.toMatch(/[₹$€£]|\d+%/);
   });
 
   it("keeps KLOTHÉ KÜHL live URL and technologies accurate", () => {

@@ -1,39 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
+  Cormorant_Garamond,
+  Manrope,
+  Space_Mono,
 } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { getSiteUrl } from "@/lib/site";
 
-const instrumentSerif = Instrument_Serif({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-cormorant-garamond",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
 const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
-  themeColor: "#070707",
+  themeColor: "#080807",
   width: "device-width",
   initialScale: 1,
 };
@@ -93,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${cormorantGaramond.variable} ${manrope.variable} ${spaceMono.variable}`}
     >
       <body className="min-h-screen bg-obsidian text-ivory antialiased">
         <a
@@ -102,7 +103,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

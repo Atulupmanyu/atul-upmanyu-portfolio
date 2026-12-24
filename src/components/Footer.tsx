@@ -11,14 +11,19 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-ivory/[0.08] bg-void py-10 text-ivory">
+    <footer className="relative overflow-hidden border-t border-ivory/[0.08] bg-void pt-16 pb-10 text-ivory sm:pt-22">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent"
+      />
+
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-ivory/[0.08] pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-ivory/[0.08] pb-12 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-gold">
               {PROFILE.role}
             </p>
-            <p className="mt-2 font-serif text-4xl tracking-[-0.02em] text-ivory sm:text-5xl">
+            <p className="mt-3 font-serif text-[clamp(3.2rem,9.5vw,6.8rem)] font-light leading-[0.86] tracking-[-0.03em] text-ivory">
               {PROFILE.name}
             </p>
           </div>
@@ -27,28 +32,37 @@ export function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="group luxury-card inline-flex min-h-[44px] w-fit items-center gap-2.5 px-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory transition-colors hover:text-gold"
+            className="group luxury-card inline-flex min-h-[46px] w-fit items-center gap-3 px-5 font-mono text-[10px] uppercase tracking-[0.22em] text-ivory transition-colors hover:text-gold"
           >
             <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
+            <ArrowUp
+              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </button>
         </div>
 
-        <div className="mt-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap gap-x-5 gap-y-2"
+            >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="gold-link font-mono text-[10px] uppercase tracking-[0.2em] text-ash transition-colors hover:text-ivory"
+                  className="gold-link font-mono text-[10px] uppercase tracking-[0.22em] text-ash transition-colors hover:text-ivory"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
 
-            <span className="hidden h-3 w-px bg-ivory/15 sm:inline-block" aria-hidden="true" />
+            <span
+              className="hidden h-3 w-px bg-ivory/15 sm:inline-block"
+              aria-hidden="true"
+            />
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {CONTACT.socials.map((social) => (
@@ -66,7 +80,7 @@ export function Footer() {
             </div>
           </div>
 
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-smoke">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-smoke">
             © {year} {PROFILE.name}
           </p>
         </div>

@@ -16,14 +16,14 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  y = 20,
+  y = 22,
 }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.72, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.78, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -42,7 +42,7 @@ export function LineReveal({ className = "", delay = 0 }: LineRevealProps) {
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.85, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.9, delay, ease: EDITORIAL_EASE }}
       style={{ transformOrigin: "left center" }}
       className={`h-px w-full ${className}`}
     />

@@ -1,84 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import {
-  calculateQuote,
-  formatINR,
-  validateQuoteDetails,
-} from "@/lib/quote";
+import { validateQuoteDetails } from "@/lib/quote";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("Quote pricing logic", () => {
-  it("calculates base and page-based adjustments accurately", () => {
-    // Landing Page, 2-5 pages included, basic design, no features
-    expect(
-      calculateQuote({
-        websiteType: "landing",
-        pageCount: "2-5",
-        design: "basic",
-        features: [],
-      }).total
-    ).toBe(3000);
-
-    // Business Website, 2-5 pages (+2000), premium (+2000), contact form (+500)
-    expect(
-      calculateQuote({
-        websiteType: "business",
-        pageCount: "2-5",
-        design: "premium",
-        features: ["contact-form"],
-      }).total
-    ).toBe(10500);
-
-    // Portfolio Website, 6-10 pages (+3000), custom (+4000), SEO (+1000)
-    expect(
-      calculateQuote({
-        websiteType: "portfolio",
-        pageCount: "6-10",
-        design: "custom",
-        features: ["seo"],
-      }).total
-    ).toBe(12000);
-
-    // E-Commerce Website, 6-10 pages (+6000), premium (+2000), payment (+2500), admin (+3000)
-    expect(
-      calculateQuote({
-        websiteType: "ecommerce",
-        pageCount: "6-10",
-        design: "premium",
-        features: ["payment-gateway", "admin-dashboard"],
-      }).total
-    ).toBe(28500);
-  });
-
-  it("flags 10+ pages and Landing 6-10 pages as custom quote required", () => {
-    const tenPlus = calculateQuote({
-      websiteType: "business",
-      pageCount: "10+",
-      design: "basic",
-      features: [],
-    });
-    expect(tenPlus.isCustomQuote).toBe(true);
-    expect(tenPlus.total).toBeNull();
-
-    const landingLarge = calculateQuote({
-      websiteType: "landing",
-      pageCount: "6-10",
-      design: "basic",
-      features: [],
-    });
-    expect(landingLarge.isCustomQuote).toBe(true);
-    expect(landingLarge.total).toBeNull();
-  });
-
-  it("formats INR values correctly", () => {
-    expect(formatINR(15000)).toBe("₹15,000");
-    expect(formatINR(28500)).toBe("₹28,500");
-  });
-
+describe("Project enquiry validation", () => {
   it("validates required project details and optional phone format", () => {
     const invalid = validateQuoteDetails({
       description: "short",
@@ -104,8 +33,23 @@ describe("Quote pricing logic", () => {
   });
 });
 
-describe("QuoteCalculator interactive flow & Formspree", () => {
-  it("walks through steps, preserves selections, prevents duplicates, and submits to Formspree", async () => {
+describe("Project Enquiry Builder (no public pricing)", () => {
+  it("displays zero currency amounts or numeric price breakdowns", () => {
+    const { container } = render(<QuoteCalculator formspreeFormId="xpprkajv" />);
+    expect(container.textContent).not.toMatch(/[₹$€£]|\d+%/);
+    expect(
+      screen.getByRole("link", { name: /Send an Enquiry/i })
+    ).toHaveAttribute("href", "#contact");
+    const igLink = screen.getByRole("link", { name: /Message on Instagram/i });
+    expect(igLink).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/aurer_developer/"
+    );
+    expect(igLink).toHaveAttribute("target", "_blank");
+    expect(igLink).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("walks through steps, preserves selections, prevents duplicates, and submits to Formspree without pricing fields", async () => {
     let resolveFetch!: (value: Response) => void;
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockReturnValue(
       new Promise<Response>((resolve) => {
@@ -115,23 +59,23 @@ describe("QuoteCalculator interactive flow & Formspree", () => {
 
     render(<QuoteCalculator formspreeFormId="xpprkajv" />);
 
-    // Step 1: Select E-Commerce Website (15,000 base)
+    // Step 1: Select E-Commerce Website
     fireEvent.click(screen.getByRole("radio", { name: /E-Commerce Website/i }));
     fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
-    // Step 2: Select 6–10 pages (+6,000)
+    // Step 2: Select 6–10 pages
     fireEvent.click(screen.getByRole("radio", { name: /6–10 pages/i }));
     fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
-    // Step 3: Select Custom Design (+4,000)
+    // Step 3: Select Custom Design
     fireEvent.click(screen.getByRole("radio", { name: /Custom Design/i }));
     fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
-    // Step 4: Toggle Payment Gateway (+2,500)
+    // Step 4: Toggle Payment Gateway
     fireEvent.click(screen.getByRole("checkbox", { name: /Payment Gateway/i }));
     fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
 
-    // Step 5: Check validation blocks empty Continue
+    // Step 5: Validation blocks empty Continue
     fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
     expect(
       screen.getByText(/short project description/i)
@@ -156,10 +100,10 @@ describe("QuoteCalculator interactive flow & Formspree", () => {
 
     // Step 6: Review & Submit
     expect(
-      screen.getByRole("heading", { name: /Review your quote request/i })
+      screen.getByRole("heading", { name: /Review your enquiry/i })
     ).toBeInTheDocument();
     const submitButton = screen.getByRole("button", {
-      name: /Submit Quote Request/i,
+      name: /Submit Project Enquiry/i,
     });
     fireEvent.click(submitButton);
     fireEvent.click(submitButton); // Duplicate click prevented
@@ -173,7 +117,7 @@ describe("QuoteCalculator interactive flow & Formspree", () => {
       (fetchSpy.mock.calls[0][1]?.body as string) ?? "{}"
     );
     expect(body).toMatchObject({
-      formType: "Website Quote Request",
+      formType: "Website Project Enquiry",
       websiteType: "E-Commerce Website",
       pageCount: "6–10 pages",
       designPreference: "Custom Design",
@@ -181,7 +125,8 @@ describe("QuoteCalculator interactive flow & Formspree", () => {
       email: "vikram@example.com",
       phone: "+91 9876543210",
     });
-    expect(body.estimatedPrice).toContain("₹28,000");
+    expect(body.estimatedPrice).toBeUndefined();
+    expect(body.priceBreakdown).toBeUndefined();
 
     resolveFetch(
       new Response(JSON.stringify({ ok: true }), {
@@ -191,19 +136,8 @@ describe("QuoteCalculator interactive flow & Formspree", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole("status")).toHaveTextContent(
-        /Quote Request Sent/i
-      );
+      expect(screen.getByRole("status")).toHaveTextContent(/Enquiry Sent/i);
     });
-  });
-
-  it("shows 'Let's Discuss Your Project' when 10+ pages is selected", () => {
-    render(<QuoteCalculator formspreeFormId="xpprkajv" />);
-    fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
-    fireEvent.click(screen.getByRole("radio", { name: /10\+ pages/i }));
-    expect(
-      screen.getByText("Let's Discuss Your Project")
-    ).toBeInTheDocument();
   });
 
   it("supports Start Over resetting back to step 1", () => {
@@ -214,19 +148,26 @@ describe("QuoteCalculator interactive flow & Formspree", () => {
     expect(screen.getByText(/Step 01 of 06/i)).toBeInTheDocument();
   });
 
-  it("displays personal consultation copy, no-commitment note, and Discuss My Project CTA", () => {
-    render(<QuoteCalculator formspreeFormId="xpprkajv" />);
-    expect(
-      screen.getByText(/This is an initial estimate based on your selected requirements\./i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Have a different idea or custom requirement\? No problem!/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/before making any commitment/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /Discuss My Project/i })
-    ).toHaveAttribute("href", "#contact");
+  it("shows error message if Formspree endpoint is missing", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    render(<QuoteCalculator formspreeFormId="" />);
+
+    fireEvent.click(screen.getByRole("button", { name: /05 Details/i }));
+    fireEvent.change(screen.getByLabelText(/Project Description/i), {
+      target: { value: "Modern business website with contact enquiry form." },
+    });
+    fireEvent.change(screen.getByLabelText(/^Name/i), {
+      target: { value: "Riya Kapoor" },
+    });
+    fireEvent.change(screen.getByLabelText(/^Email/i), {
+      target: { value: "riya@example.com" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Continue/i }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Submit Project Enquiry/i })
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(/not configured yet/i);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

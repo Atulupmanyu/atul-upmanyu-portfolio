@@ -12,7 +12,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -58,24 +58,24 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-400 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "border-b border-ivory/[0.08] bg-obsidian/86 backdrop-blur-xl"
-            : "border-b border-transparent bg-gradient-to-b from-obsidian/80 to-transparent"
+            ? "border-b border-ivory/[0.08] bg-obsidian/78 backdrop-blur-2xl"
+            : "border-b border-transparent bg-gradient-to-b from-obsidian/85 to-transparent"
         }`}
       >
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-17 max-w-6xl items-center justify-between px-5 sm:px-8"
+          className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8"
         >
           <a
             href="#home"
-            className="group flex min-h-[44px] items-center gap-3"
+            className="group flex min-h-[44px] items-center gap-3.5"
           >
-            <span className="flex h-8 w-8 items-center justify-center border border-gold/45 bg-charcoal font-serif text-sm tracking-tight text-ivory transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-obsidian">
+            <span className="relative flex h-9 w-9 items-center justify-center border border-gold/45 bg-charcoal/90 font-serif text-base font-medium tracking-tight text-ivory transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-obsidian">
               {PROFILE.monogram}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory transition-colors group-hover:text-gold-soft sm:text-[11px]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-ivory/95 transition-colors group-hover:text-gold-soft sm:text-[11px]">
               {PROFILE.name}
             </span>
           </a>
@@ -88,16 +88,16 @@ export function Navbar() {
                   <a
                     href={link.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 ${
-                      isActive ? "text-gold" : "text-ash hover:text-gold-soft"
+                    className={`relative py-2 font-mono text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 ${
+                      isActive ? "text-gold" : "text-ash hover:text-ivory"
                     }`}
                   >
                     {link.label}
                     {isActive ? (
                       <motion.span
                         layoutId="nav-active-underline"
-                        transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                        className="absolute inset-x-0 -bottom-0.5 h-px bg-gold"
+                        transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
+                        className="absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-gold-deep via-gold to-gold-soft"
                       />
                     ) : null}
                   </a>
@@ -108,9 +108,9 @@ export function Navbar() {
 
           <a
             href="#quote"
-            className="hidden min-h-[44px] items-center border border-gold/55 bg-gold/[0.08] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-obsidian md:inline-flex"
+            className="hidden min-h-[44px] items-center border border-gold/45 bg-gold/[0.06] px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft transition-all duration-300 hover:border-gold hover:bg-gold hover:text-obsidian md:inline-flex"
           >
-            Get a Free Quote
+            Start an Enquiry
           </a>
 
           <button
@@ -133,15 +133,24 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
             className="fixed inset-0 z-40 flex flex-col justify-between bg-obsidian/98 px-6 pt-28 pb-10 text-ivory backdrop-blur-2xl md:hidden"
           >
             <ul className="flex flex-col gap-3">
               {NAV_LINKS.map((link, idx) => (
-                <li key={link.href}>
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.38,
+                    delay: 0.05 * idx,
+                    ease: EDITORIAL_EASE,
+                  }}
+                >
                   <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
@@ -150,20 +159,20 @@ export function Navbar() {
                     <span className="font-mono text-xs text-gold">
                       0{idx + 1}
                     </span>
-                    <span className="font-serif text-4xl tracking-tight text-ivory transition-colors group-hover:text-gold">
+                    <span className="font-serif text-5xl font-light tracking-tight text-ivory transition-colors group-hover:text-gold">
                       {link.label}
                     </span>
                   </a>
-                </li>
+                </motion.li>
               ))}
             </ul>
 
             <a
               href="#quote"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] w-full items-center justify-center bg-gold px-6 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-obsidian transition-colors hover:bg-gold-soft"
+              className="btn-gold flex min-h-[50px] w-full items-center justify-center px-6 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
             >
-              Get a Free Quote
+              Start an Enquiry
             </a>
           </motion.div>
         ) : null}
