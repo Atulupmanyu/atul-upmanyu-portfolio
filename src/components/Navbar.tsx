@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
+import { Magnetic } from "./MotionPrimitives";
 import { EDITORIAL_EASE } from "./Reveal";
 
 export function Navbar() {
@@ -57,7 +58,10 @@ export function Navbar() {
 
   return (
     <>
-      <header
+      <motion.header
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
             ? "border-b border-ivory/[0.08] bg-obsidian/78 backdrop-blur-2xl"
@@ -106,12 +110,16 @@ export function Navbar() {
             })}
           </ul>
 
-          <a
-            href="#quote"
-            className="btn-gold hidden min-h-[44px] items-center px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] md:inline-flex"
-          >
-            Start an Enquiry
-          </a>
+          <div className="hidden md:inline-flex">
+            <Magnetic>
+              <a
+                href="#quote"
+                className="btn-gold inline-flex min-h-[44px] items-center px-5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+              >
+                Start an Enquiry
+              </a>
+            </Magnetic>
+          </div>
 
           <button
             type="button"
@@ -124,7 +132,7 @@ export function Navbar() {
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </nav>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {mobileOpen ? (

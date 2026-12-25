@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -17,7 +18,9 @@ import {
   type EnquiryErrors,
   type EnquiryFields,
 } from "@/lib/formspree";
-import { LineReveal, Reveal } from "./Reveal";
+import { EditorialBackdrop } from "./EditorialBackdrop";
+import { Magnetic } from "./MotionPrimitives";
+import { EDITORIAL_EASE, LineReveal, Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
@@ -43,6 +46,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
   const [feedbackMessage, setFeedbackMessage] = useState<string>("");
   const [submittedEmail, setSubmittedEmail] = useState<string>("");
   const submittingRef = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const resolvedFormId =
     formspreeFormId ?? process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
@@ -173,7 +177,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
   return (
     <section
       id="contact"
-      className="film-grain relative overflow-hidden bg-obsidian py-20 text-ivory sm:py-24 md:py-30"
+      className="film-grain relative scroll-mt-8 overflow-hidden bg-obsidian pt-14 pb-20 text-ivory sm:pt-16 sm:pb-24 md:pt-16 md:pb-24"
     >
       <div
         aria-hidden="true"
@@ -183,6 +187,8 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.09)_0%,transparent_72%)] blur-3xl"
       />
+
+      <EditorialBackdrop variant="contact" />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-12">
           <SectionHeading
@@ -215,7 +221,8 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                   >
                     {CONTACT.email}
                   </a>
-                  <button
+                  <motion.button
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
@@ -232,7 +239,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         <span>Copy Email</span>
                       </>
                     )}
-                  </button>
+                  </motion.button>
                 </div>
               </div>
             </Reveal>
@@ -244,8 +251,18 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                 </span>
                 <LineReveal className="bg-ivory/12" />
                 <ul className="divide-y divide-ivory/[0.08]">
-                  {CONTACT.socials.map((social) => (
-                    <li key={social.id}>
+                  {CONTACT.socials.map((social, idx) => (
+                    <motion.li
+                      key={social.id}
+                      initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.06 * idx,
+                        ease: EDITORIAL_EASE,
+                      }}
+                    >
                       <a
                         href={social.href}
                         target="_blank"
@@ -262,7 +279,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         </div>
                         <ArrowUpRight className="h-4 w-4 text-violet transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-soft" aria-hidden="true" />
                       </a>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </div>
@@ -310,13 +327,14 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         Confirmation reply address: {submittedEmail}
                       </p>
                     ) : null}
-                    <button
+                    <motion.button
+                      whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                       type="button"
                       onClick={handleResetToForm}
                       className="mt-6 inline-flex min-h-[44px] items-center border border-gold/45 bg-transparent px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-soft transition-colors hover:bg-gold hover:text-obsidian"
                     >
                       Send Another Message
-                    </button>
+                    </motion.button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate>
@@ -336,7 +354,13 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <motion.div
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.5, delay: 0.04, ease: EDITORIAL_EASE }}
+                      className="grid grid-cols-1 gap-6 sm:grid-cols-2"
+                    >
                       <div>
                         <label
                           htmlFor="contact-name"
@@ -358,10 +382,10 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           value={fields.name}
                           onChange={handleFieldChange("name")}
                           placeholder="Your name"
-                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
+                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash transition-colors duration-300 focus:outline-none disabled:opacity-50 ${
                             errors.name
                               ? "border-gold focus:border-gold-soft"
-                              : "border-ivory/15 focus:border-gold"
+                              : "border-ivory/15 hover:border-ivory/35 focus:border-gold"
                           }`}
                         />
                         {errors.name ? (
@@ -396,10 +420,10 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           value={fields.email}
                           onChange={handleFieldChange("email")}
                           placeholder="you@example.com"
-                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
+                          className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash transition-colors duration-300 focus:outline-none disabled:opacity-50 ${
                             errors.email
                               ? "border-gold focus:border-gold-soft"
-                              : "border-ivory/15 focus:border-gold"
+                              : "border-ivory/15 hover:border-ivory/35 focus:border-gold"
                           }`}
                         />
                         {errors.email ? (
@@ -412,9 +436,15 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           </p>
                         ) : null}
                       </div>
-                    </div>
+                    </motion.div>
 
-                    <div className="mt-6">
+                    <motion.div
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.5, delay: 0.1, ease: EDITORIAL_EASE }}
+                      className="mt-6"
+                    >
                       <label
                         htmlFor="contact-subject"
                         className="block font-mono text-[10px] uppercase tracking-[0.22em] text-bone"
@@ -434,10 +464,10 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         value={fields.subject}
                         onChange={handleFieldChange("subject")}
                         placeholder="Business website, e-commerce store, landing page..."
-                        className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
+                        className={`mt-2 w-full border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash transition-colors duration-300 focus:outline-none disabled:opacity-50 ${
                           errors.subject
                             ? "border-gold focus:border-gold-soft"
-                            : "border-ivory/15 focus:border-gold"
+                            : "border-ivory/15 hover:border-ivory/35 focus:border-gold"
                         }`}
                       />
                       {errors.subject ? (
@@ -449,9 +479,15 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           {errors.subject}
                         </p>
                       ) : null}
-                    </div>
+                    </motion.div>
 
-                    <div className="mt-6">
+                    <motion.div
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
+                      className="mt-6"
+                    >
                       <label
                         htmlFor="contact-message"
                         className="block font-mono text-[10px] uppercase tracking-[0.22em] text-bone"
@@ -471,10 +507,10 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                         value={fields.message}
                         onChange={handleFieldChange("message")}
                         placeholder="Tell me about your project..."
-                        className={`mt-2 w-full resize-none border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash focus:outline-none disabled:opacity-50 ${
+                        className={`mt-2 w-full resize-none border-b bg-transparent py-3 text-sm text-ivory placeholder:text-ash transition-colors duration-300 focus:outline-none disabled:opacity-50 ${
                           errors.message
                             ? "border-gold focus:border-gold-soft"
-                            : "border-ivory/15 focus:border-gold"
+                            : "border-ivory/15 hover:border-ivory/35 focus:border-gold"
                         }`}
                       />
                       {errors.message ? (
@@ -486,7 +522,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                           {errors.message}
                         </p>
                       ) : null}
-                    </div>
+                    </motion.div>
 
                     {status === "error" && feedbackMessage ? (
                       <div
@@ -512,34 +548,43 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                       </div>
                     ) : null}
 
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="btn-gold inline-flex min-h-[50px] w-full items-center justify-center gap-3 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <Loader2
-                              className="h-4 w-4 animate-spin"
-                              aria-hidden="true"
-                            />
-                            <span>Sending...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>Send Enquiry</span>
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                          </>
-                        )}
-                      </button>
+                    <motion.div
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.5, delay: 0.22, ease: EDITORIAL_EASE }}
+                      className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <Magnetic className="w-full sm:w-auto">
+                        <motion.button
+                          whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="btn-gold group inline-flex min-h-[50px] w-full items-center justify-center gap-3 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+                        >
+                          {isSubmitting ? (
+                            <>
+                              <Loader2
+                                className="h-4 w-4 animate-spin"
+                                aria-hidden="true"
+                              />
+                              <span>Sending...</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Send Enquiry</span>
+                              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                            </>
+                          )}
+                        </motion.button>
+                      </Magnetic>
 
                       <p className="font-mono text-[10px] text-smoke">
                         {formspreeEndpoint
                           ? "Delivered to Atul's inbox."
                           : "Add NEXT_PUBLIC_FORMSPREE_FORM_ID in .env.local."}
                       </p>
-                    </div>
+                    </motion.div>
                   </form>
                 )}
               </div>

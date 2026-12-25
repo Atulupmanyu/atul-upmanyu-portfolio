@@ -1,3 +1,4 @@
+import { MagneticText, MagneticTextGroup } from "./MagneticText";
 import { Reveal } from "./Reveal";
 
 interface SectionHeadingProps {
@@ -6,6 +7,7 @@ interface SectionHeadingProps {
   title: string;
   accent?: string;
   className?: string;
+  magnify?: boolean;
 }
 
 export function SectionHeading({
@@ -14,6 +16,7 @@ export function SectionHeading({
   title,
   accent,
   className = "",
+  magnify = false,
 }: SectionHeadingProps) {
   return (
     <Reveal className={className}>
@@ -23,12 +26,33 @@ export function SectionHeading({
         <span className="text-ash">{eyebrow}</span>
       </div>
       <h2 className="font-serif text-[clamp(2.85rem,6.4vw,5.6rem)] font-light leading-[0.92] tracking-[-0.025em] text-ivory">
-        {title}{" "}
-        {accent ? (
-          <em className="font-serif font-normal italic text-gold">
-            {accent}
-          </em>
-        ) : null}
+        {magnify ? (
+          <MagneticTextGroup radius={138} maxScale={1.34} lift={7}>
+            <MagneticText
+              text={title}
+              baseColor="#f5f9fc"
+              activeColor="#38d9f5"
+            />{" "}
+            {accent ? (
+              <em className="font-serif font-normal italic text-gold">
+                <MagneticText
+                  text={accent}
+                  baseColor="#38d9f5"
+                  activeColor="#d6f6ff"
+                />
+              </em>
+            ) : null}
+          </MagneticTextGroup>
+        ) : (
+          <>
+            {title}{" "}
+            {accent ? (
+              <em className="font-serif font-normal italic text-gold">
+                {accent}
+              </em>
+            ) : null}
+          </>
+        )}
       </h2>
     </Reveal>
   );

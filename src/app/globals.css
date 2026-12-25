@@ -23,6 +23,7 @@
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
   --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
   --font-display: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+  --font-tech: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
 }
 
@@ -55,6 +56,26 @@
   :focus-visible {
     outline: 1px solid #38d9f5;
     outline-offset: 3px;
+  }
+
+  @media (pointer: fine) and (hover: hover) {
+    html.has-custom-cursor,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor [role="button"],
+    html.has-custom-cursor [role="radio"],
+    html.has-custom-cursor [role="checkbox"],
+    html.has-custom-cursor summary,
+    html.has-custom-cursor label {
+      cursor: none;
+    }
+
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor select,
+    html.has-custom-cursor [contenteditable="true"] {
+      cursor: text;
+    }
   }
 }
 

@@ -7,6 +7,7 @@ import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { SectionDivider } from "@/components/SectionDivider";
+import { DarkToWarmTransition } from "@/components/DarkToWarmTransition";
 
 export default function HomePage() {
   return (
@@ -18,7 +19,7 @@ export default function HomePage() {
         <LaunchOffer />
         <SectionDivider flip />
         <Projects />
-        <SectionDivider />
+        <DarkToWarmTransition />
         <Services />
         <SectionDivider flip />
         <QuoteCalculator />

@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { FEATURED_PROJECT } from "@/data/portfolio";
+import { EditorialBackdrop } from "./EditorialBackdrop";
+import { Magnetic } from "./MotionPrimitives";
 import { EDITORIAL_EASE, LineReveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -43,7 +45,17 @@ export function Projects() {
       <div
         aria-hidden="true"
         className="architectural-grid pointer-events-none absolute inset-0 opacity-65"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 80% 72% at 50% 42%, #000 28%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 68%, transparent 98%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 72% at 50% 42%, #000 28%, transparent 100%), linear-gradient(to bottom, #000 0%, #000 68%, transparent 98%)",
+          maskComposite: "intersect",
+          WebkitMaskComposite: "source-in",
+        }}
       />
+
+      <EditorialBackdrop variant="project" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -52,6 +64,7 @@ export function Projects() {
             eyebrow="Featured Project"
             title="KLOTHÉ"
             accent="KÜHL."
+            magnify
           />
           <span className="inline-flex w-fit items-center gap-2.5 border border-electric/35 bg-electric/[0.08] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-soft backdrop-blur-md">
             <span
@@ -99,7 +112,21 @@ export function Projects() {
               />
             </div>
 
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? undefined
+                  : { clipPath: "inset(10% 0% 0% 0%)", opacity: 0.65 }
+              }
+              whileInView={
+                shouldReduceMotion
+                  ? undefined
+                  : { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+              }
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
+              className="relative aspect-[16/9] w-full overflow-hidden"
+            >
               <motion.div
                 style={shouldReduceMotion ? undefined : { y: imageY }}
                 className="relative -top-[6%] h-[112%] w-full"
@@ -111,7 +138,7 @@ export function Projects() {
                   preload
                   fetchPriority="high"
                   sizes="(max-width: 1152px) 100vw, 1100px"
-                  className="object-cover brightness-[0.92] contrast-[1.06] saturate-[0.92] transition-transform duration-[1100ms] ease-out group-hover:scale-[1.04]"
+                  className="object-cover brightness-[0.92] contrast-[1.06] saturate-[0.92] transition-transform duration-[1100ms] ease-out group-hover:scale-[1.045]"
                 />
               </motion.div>
 
@@ -134,11 +161,17 @@ export function Projects() {
                   Open Live Demo ↗
                 </span>
               </div>
-            </div>
+            </motion.div>
           </a>
 
           {/* Editorial metadata & CTA */}
-          <div className="mt-8 grid grid-cols-1 gap-8 md:mt-10 md:grid-cols-12 md:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.72, delay: 0.14, ease: EDITORIAL_EASE }}
+            className="mt-8 grid grid-cols-1 gap-8 md:mt-10 md:grid-cols-12 md:items-end"
+          >
             <div className="md:col-span-7">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
                 {FEATURED_PROJECT.category}
@@ -163,15 +196,17 @@ export function Projects() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row md:col-span-5 md:justify-end">
-              <a
-                href={FEATURED_PROJECT.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-gold inline-flex min-h-[50px] items-center justify-center gap-2.5 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
-              >
-                <span>View Live Website</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <Magnetic>
+                <a
+                  href={FEATURED_PROJECT.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] sm:w-auto"
+                >
+                  <span>View Live Website</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Magnetic>
 
               <button
                 type="button"
@@ -191,7 +226,7 @@ export function Projects() {
                 )}
               </button>
             </div>
-          </div>
+          </motion.div>
 
           <LineReveal className="mt-8 bg-silver/12" />
 

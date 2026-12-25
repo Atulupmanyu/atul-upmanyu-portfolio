@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { LAUNCH_OFFER } from "@/data/portfolio";
+import { EditorialBackdrop } from "./EditorialBackdrop";
+import { Magnetic } from "./MotionPrimitives";
 import { EDITORIAL_EASE } from "./Reveal";
 
 export function LaunchOffer() {
@@ -21,6 +23,8 @@ export function LaunchOffer() {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 right-1/4 h-72 w-96 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.08)_0%,transparent_70%)] blur-3xl"
       />
+
+      <EditorialBackdrop variant="offer" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
@@ -91,29 +95,33 @@ export function LaunchOffer() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
-                <a
-                  href={LAUNCH_OFFER.primaryCtaHref}
-                  className="btn-gold group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] sm:w-auto lg:w-64"
-                >
-                  <span>{LAUNCH_OFFER.primaryCtaLabel}</span>
-                  <ArrowDownRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
+                <Magnetic className="w-full sm:w-auto lg:w-64">
+                  <a
+                    href={LAUNCH_OFFER.primaryCtaHref}
+                    className="btn-gold group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 px-7 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
+                  >
+                    <span>{LAUNCH_OFFER.primaryCtaLabel}</span>
+                    <ArrowDownRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Magnetic>
 
-                <a
-                  href={LAUNCH_OFFER.secondaryCtaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 border border-silver/20 bg-obsidian/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ivory backdrop-blur-md transition-all duration-300 hover:border-electric/60 hover:bg-surface hover:text-gold-soft sm:w-auto lg:w-64"
-                >
-                  <span>{LAUNCH_OFFER.secondaryCtaLabel}</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
+                <Magnetic className="w-full sm:w-auto lg:w-64">
+                  <a
+                    href={LAUNCH_OFFER.secondaryCtaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 border border-silver/20 bg-obsidian/70 px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ivory backdrop-blur-md transition-all duration-300 hover:border-electric/60 hover:bg-surface hover:text-gold-soft"
+                  >
+                    <span>{LAUNCH_OFFER.secondaryCtaLabel}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Magnetic>
               </div>
             </div>
           </div>

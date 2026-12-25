@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Manrope,
+  Space_Grotesk,
   Space_Mono,
 } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { InteractiveCursor } from "@/components/InteractiveCursor";
 import { getSiteUrl } from "@/lib/site";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -21,6 +23,13 @@ const manrope = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -94,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${manrope.variable} ${spaceMono.variable}`}
+      className={`${cormorantGaramond.variable} ${manrope.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
     >
       <body className="min-h-screen bg-obsidian text-ivory antialiased">
         <a
@@ -104,6 +113,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
+          <InteractiveCursor />
           <ScrollProgress />
           {children}
         </MotionProvider>
