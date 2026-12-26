@@ -18,10 +18,12 @@ import {
   type EnquiryErrors,
   type EnquiryFields,
 } from "@/lib/formspree";
+import { BorderGlow } from "./BorderGlow";
 import { EditorialBackdrop } from "./EditorialBackdrop";
 import { Magnetic } from "./MotionPrimitives";
 import { EDITORIAL_EASE, LineReveal, Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { SoftAurora } from "./SoftAurora";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
@@ -187,6 +189,34 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(165,233,255,0.09)_0%,transparent_72%)] blur-3xl"
       />
+      {/* Subtle atmospheric cyan & champagne aurora finale (desktop WebGL2 only, unmounted offscreen) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 88% 78% at 50% 56%, #000 18%, transparent 82%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 88% 78% at 50% 56%, #000 18%, transparent 82%)",
+        }}
+      >
+        <SoftAurora
+          speed={0.26}
+          scale={1.35}
+          brightness={0.9}
+          color1="#38d9f5"
+          color2="#d5bd9a"
+          noiseFrequency={2.0}
+          noiseAmplitude={0.85}
+          bandHeight={0.48}
+          bandSpread={1.15}
+          spectrum={0.14}
+          tilt={-7}
+          mouseInfluence={0.18}
+          clickPulse={false}
+          opacity={0.26}
+        />
+      </div>
 
       <EditorialBackdrop variant="contact" />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
@@ -289,7 +319,18 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
           {/* Right: Working Formspree Enquiry Form */}
           <div id="contact-form" className="lg:col-span-7">
             <Reveal delay={0.1}>
-              <div className="luxury-card relative overflow-hidden p-6 sm:p-8">
+              <BorderGlow
+                borderRadius={0}
+                backgroundColor="#0b0e14"
+                borderColor="rgba(216, 226, 236, 0.14)"
+                colors={["#38d9f5", "#a5e9ff", "#d5bd9a"]}
+                glowColor="189 90 59"
+                glowRadius={26}
+                glowIntensity={0.32}
+                fillOpacity={0.1}
+                className="luxury-card"
+                contentClassName="relative z-[1] overflow-hidden p-6 sm:p-8"
+              >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/65 to-transparent"
@@ -587,7 +628,7 @@ export function Contact({ formspreeFormId }: ContactProps = {}) {
                     </motion.div>
                   </form>
                 )}
-              </div>
+              </BorderGlow>
             </Reveal>
           </div>
         </div>

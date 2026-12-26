@@ -1,14 +1,37 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+
 /**
- * Seamless atmospheric transition flowing from the dark charcoal Featured Project
- * section (#0b0e14) through warm charcoal, deep umber, muted taupe, and warm stone
- * into the muted warm taupe / darker champagne Services section (#c1b39e -> #b5a58d -> #a99a83).
+ * Seamless scroll-driven atmospheric transition flowing from the dark charcoal
+ * Featured Project section (#0b0e14) through warm charcoal, deep umber, muted
+ * taupe, and warm stone into Services (#c1b39e -> #b5a58d -> #a99a83).
  *
- * Uses a smoothstep multi-stop alpha gradient overlapping slightly into Services'
- * top padding (below z-10 content) so there is zero horizontal seam at any width.
+ * Uses pure GPU-composited scroll parallax + SVG contour waves (zero WebGL
+ * context cost) and degrades cleanly to a static gradient under reduced motion.
  */
 export function DarkToWarmTransition() {
+  const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const waveShiftLeft = useTransform(scrollYProgress, [0, 1], [-36, 36]);
+  const waveShiftRight = useTransform(scrollYProgress, [0, 1], [32, -32]);
+  const glowY = useTransform(scrollYProgress, [0, 1], [-18, 22]);
+  const glowOpacity = useTransform(
+    scrollYProgress,
+    [0.05, 0.5, 0.95],
+    [0.35, 1, 0.5]
+  );
+
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className="pointer-events-none relative z-[2] -mt-px -mb-12 h-[228px] w-full overflow-hidden sm:-mb-14 sm:h-[264px] md:-mb-16 md:h-[296px]"
     >
@@ -46,14 +69,49 @@ export function DarkToWarmTransition() {
         }}
       />
 
-      {/* Soft diffused warm atmospheric glow contained well inside the fade zone */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 84% 42% at 52% 48%, rgba(213,189,154,0.14) 0%, rgba(146,129,110,0.05) 48%, transparent 82%)",
-        }}
-      />
+      {/* Scroll-driven soft atmospheric champagne horizon glow */}
+      <motion.div
+        style={
+          shouldReduceMotion ? undefined : { y: glowY, opacity: glowOpacity }
+        }
+        className="absolute inset-0 will-change-transform"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              "radial-gradient(ellipse 84% 42% at 52% 48%, rgba(213,189,154,0.2) 0%, rgba(56,217,245,0.05) 36%, rgba(146,129,110,0.05) 58%, transparent 82%)",
+          }}
+        />
+      </motion.div>
+
+      {/* Scroll-parallaxed fine silk horizon contour lines */}
+      <motion.svg
+        viewBox="0 0 1440 220"
+        fill="none"
+        preserveAspectRatio="none"
+        style={shouldReduceMotion ? undefined : { x: waveShiftLeft }}
+        className="absolute inset-x-[-4%] top-[24%] h-[58%] w-[108%] opacity-45 will-change-transform"
+      >
+        <path
+          d="M0 120 C 320 55, 680 185, 1060 95 C 1240 52, 1360 88, 1440 78"
+          stroke="rgba(213,189,154,0.34)"
+          strokeWidth="1"
+        />
+      </motion.svg>
+      <motion.svg
+        viewBox="0 0 1440 220"
+        fill="none"
+        preserveAspectRatio="none"
+        style={shouldReduceMotion ? undefined : { x: waveShiftRight }}
+        className="absolute inset-x-[-4%] top-[34%] h-[54%] w-[108%] opacity-30 will-change-transform"
+      >
+        <path
+          d="M0 95 C 290 165, 760 40, 1120 135 C 1280 172, 1380 120, 1440 112"
+          stroke="rgba(165,233,255,0.26)"
+          strokeWidth="0.9"
+        />
+      </motion.svg>
     </div>
   );
 }

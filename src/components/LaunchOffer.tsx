@@ -3,9 +3,11 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { LAUNCH_OFFER } from "@/data/portfolio";
+import { BorderGlow } from "./BorderGlow";
 import { EditorialBackdrop } from "./EditorialBackdrop";
 import { Magnetic } from "./MotionPrimitives";
-import { EDITORIAL_EASE } from "./Reveal";
+import { EDITORIAL_EASE, StaggerGroup, StaggerItem } from "./Reveal";
+import { ShinyText } from "./ShinyText";
 
 export function LaunchOffer() {
   return (
@@ -32,10 +34,20 @@ export function LaunchOffer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
-          className="relative bg-gradient-to-br from-gold/35 via-silver/20 to-electric/35 p-px shadow-[0_32px_90px_-36px_rgba(56,217,245,0.22)]"
+          className="relative shadow-[0_32px_90px_-36px_rgba(56,217,245,0.22)]"
         >
-          {/* Translucent smoked glass inner panel */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-surface-elevated/92 via-charcoal/90 to-obsidian/96 px-6 py-9 backdrop-blur-2xl sm:px-10 sm:py-11 md:px-12 md:py-12">
+          {/* Cursor-reactive hairline glow panel */}
+          <BorderGlow
+            borderRadius={0}
+            backgroundColor="#0b0e14"
+            borderColor="rgba(56, 217, 245, 0.24)"
+            colors={["#38d9f5", "#a5e9ff", "#d5bd9a"]}
+            glowColor="189 90 59"
+            glowRadius={28}
+            glowIntensity={0.38}
+            fillOpacity={0.14}
+            contentClassName="relative z-[1] overflow-hidden bg-gradient-to-br from-surface-elevated/92 via-charcoal/90 to-obsidian/96 px-6 py-9 backdrop-blur-2xl sm:px-10 sm:py-11 md:px-12 md:py-12"
+          >
             {/* Corner architectural ticks */}
             <span
               aria-hidden="true"
@@ -60,14 +72,28 @@ export function LaunchOffer() {
                       className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(56,217,245,0.85)]"
                       aria-hidden="true"
                     />
-                    {LAUNCH_OFFER.availabilityLabel}
+                    <ShinyText
+                      text={LAUNCH_OFFER.availabilityLabel}
+                      color="#a5e9ff"
+                      shineColor="#f5f9fc"
+                      speed={3.2}
+                      delay={2.8}
+                      shineWidth={50}
+                    />
                   </span>
                 </div>
 
                 <h2 className="font-serif text-[clamp(2.2rem,4.6vw,3.6rem)] font-light leading-[1] tracking-[-0.02em] text-ivory">
                   {LAUNCH_OFFER.headline}{" "}
                   <em className="font-serif font-normal italic text-gold">
-                    {LAUNCH_OFFER.headlineAccent}
+                    <ShinyText
+                      text={LAUNCH_OFFER.headlineAccent}
+                      color="#38d9f5"
+                      shineColor="#e8f9ff"
+                      speed={3.6}
+                      delay={3.2}
+                      shineWidth={55}
+                    />
                   </em>
                 </h2>
 
@@ -79,19 +105,23 @@ export function LaunchOffer() {
                   {LAUNCH_OFFER.supportingLine}
                 </p>
 
-                <ul
-                  aria-label="Available website types"
-                  className="mt-6 flex flex-wrap items-center gap-2.5"
-                >
-                  {LAUNCH_OFFER.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="border border-silver/20 bg-surface/80 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <StaggerGroup stagger={0.07} delayChildren={0.12}>
+                  <ul
+                    aria-label="Available website types"
+                    className="mt-6 flex flex-wrap items-center gap-2.5"
+                  >
+                    {LAUNCH_OFFER.highlights.map((item) => (
+                      <StaggerItem
+                        key={item}
+                        as="li"
+                        y={10}
+                        className="border border-silver/20 bg-surface/80 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone"
+                      >
+                        {item}
+                      </StaggerItem>
+                    ))}
+                  </ul>
+                </StaggerGroup>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
@@ -124,7 +154,7 @@ export function LaunchOffer() {
                 </Magnetic>
               </div>
             </div>
-          </div>
+          </BorderGlow>
         </motion.div>
       </div>
     </section>

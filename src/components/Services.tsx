@@ -1,12 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Globe, LayoutTemplate, ShoppingBag } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/portfolio";
 import { EditorialBackdrop } from "./EditorialBackdrop";
 import { MagneticText, MagneticTextGroup } from "./MagneticText";
 import { TiltCard } from "./MotionPrimitives";
 import { EDITORIAL_EASE, Reveal } from "./Reveal";
+import { Threads } from "./Threads";
 
 const ICON_MAP: Record<ServiceItem["icon"], typeof Globe> = {
   globe: Globe,
@@ -15,11 +17,50 @@ const ICON_MAP: Record<ServiceItem["icon"], typeof Globe> = {
 };
 
 export function Services() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const centerCardY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const outerCardY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
+
   return (
     <section
       id="services"
+      ref={sectionRef}
       className="relative overflow-hidden border-b border-[#8e7d67]/50 bg-[linear-gradient(160deg,#c1b39e_0%,#b5a58d_54%,#a99a83_100%)] py-22 text-[#17212b] sm:py-28 md:py-32"
     >
+      {/* Subtle bronze silk contour threads behind cards (masked smoothly below transition seam) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, transparent 16%, #000 38%, #000 88%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, transparent 16%, #000 38%, #000 88%, transparent 100%)",
+        }}
+      >
+        <Threads
+          color="#4a3c2c"
+          accentColor="#8a6d48"
+          amplitude={1.2}
+          distance={0.44}
+          lineCount={42}
+          thickness={0.55}
+          softness={1.1}
+          speed={0.28}
+          waves={0.95}
+          angle={10}
+          parting={0.28}
+          taper={0.74}
+          brightness={1.15}
+          fade={0.3}
+          opacity={0.3}
+        />
+      </div>
       {/* Subtle editorial grid — smoothly masked in from top so zero seam appears */}
       <div
         aria-hidden="true"
@@ -96,12 +137,17 @@ export function Services() {
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
+                style={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: idx === 1 ? centerCardY : outerCardY }
+                }
                 transition={{
                   duration: 0.72,
                   delay: 0.1 * idx,
                   ease: EDITORIAL_EASE,
                 }}
-                className="h-full"
+                className="h-full will-change-transform"
               >
                 <TiltCard className="h-full">
                   <article className="group relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden border border-[#d5bd9a]/40 bg-[linear-gradient(165deg,#1f2a36_0%,#17212b_56%,#111820_100%)] p-7 shadow-[0_26px_58px_-24px_rgba(23,33,43,0.44),inset_0_1px_0_rgba(243,235,221,0.12)] transition-all duration-400 hover:border-[#d5bd9a]/80 hover:shadow-[0_32px_68px_-20px_rgba(23,33,43,0.54)] sm:p-8">

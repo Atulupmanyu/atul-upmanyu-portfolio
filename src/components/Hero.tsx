@@ -16,7 +16,11 @@ import { PROFILE } from "@/data/portfolio";
 import { EditorialBackdrop } from "./EditorialBackdrop";
 import { Magnetic } from "./MotionPrimitives";
 import { MagneticText, MagneticTextGroup } from "./MagneticText";
+import { Particles } from "./Particles";
 import { EDITORIAL_EASE } from "./Reveal";
+import { ShinyText } from "./ShinyText";
+import { Silk } from "./Silk";
+import { useMotionTier, useNearViewport } from "@/lib/useMotionTier";
 
 const PARTICLES = [
   { top: "18%", left: "12%", delay: "0s", size: "h-1 w-1" },
@@ -30,6 +34,8 @@ const PARTICLES = [
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { allowWebGL, dpr } = useMotionTier();
+  const isNearHero = useNearViewport(sectionRef, "260px 0px", true);
 
   // Scroll-linked parallax
   const { scrollYProgress } = useScroll({
@@ -83,6 +89,58 @@ export function Hero() {
       onMouseLeave={handleMouseLeave}
       className="film-grain relative flex min-h-[92svh] flex-col justify-between overflow-hidden bg-obsidian pt-28 pb-14 text-ivory sm:pt-32 md:pt-36 md:pb-16"
     >
+      {/* Subtle ambient WebGL silk depth layer (reduced-motion & mobile safe, unmounted offscreen) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.22]"
+      >
+        {isNearHero ? (
+          <Silk
+            color="#0a131c"
+            sheenColor="#d5bd9a"
+            speed={1.6}
+            scale={1.35}
+            depth={0.62}
+            sheen={0.34}
+            glow={0.18}
+            noiseIntensity={0.75}
+            fade={0.2}
+            clickRipple={false}
+            mouseInteraction={!shouldReduceMotion}
+            interactionStrength={0.65}
+            paused={Boolean(shouldReduceMotion)}
+            intro={false}
+            dpr={dpr}
+          />
+        ) : null}
+      </div>
+
+      {/* Interactive champagne & cyan 3D particles (desktop WebGL2 only; static dots fallback on mobile/reduced-motion) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+      >
+        <Particles
+          particleCount={68}
+          particleSpread={10}
+          speed={0.075}
+          particleColors={["#d5bd9a", "#38d9f5", "#f5f9fc"]}
+          particleBaseSize={66}
+          sizeRandomness={0.9}
+          glow={0.45}
+          twinkle={0.38}
+          connections
+          connectionDistance={132}
+          hoverEffect="repel"
+          hoverRadius={155}
+          particleHoverFactor={0.75}
+          clickBurst={false}
+          opacity={0.62}
+          pixelRatio={dpr}
+          paused={Boolean(shouldReduceMotion)}
+        />
+      </div>
+
       {/* Masked architectural grid */}
       <div
         aria-hidden="true"
@@ -129,16 +187,21 @@ export function Hero() {
         />
       )}
 
-      {/* Floating ambient starlight particles */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden sm:block">
-        {PARTICLES.map((p, idx) => (
-          <span
-            key={idx}
-            style={{ top: p.top, left: p.left, animationDelay: p.delay }}
-            className={`particle-dot absolute rounded-full bg-[#d5bd9a]/60 ${p.size}`}
-          />
-        ))}
-      </div>
+      {/* Lightweight CSS starlight fallback on mobile / low-end / reduced-motion (avoids duplicating WebGL particles on desktop) */}
+      {!allowWebGL ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden sm:block"
+        >
+          {PARTICLES.map((p, idx) => (
+            <span
+              key={idx}
+              style={{ top: p.top, left: p.left, animationDelay: p.delay }}
+              className={`particle-dot absolute rounded-full bg-[#d5bd9a]/60 ${p.size}`}
+            />
+          ))}
+        </div>
+      ) : null}
 
       {/* Subtle orbital rings with counter-parallax */}
       <motion.div
@@ -359,7 +422,14 @@ export function Hero() {
               Featured Demo
             </p>
             <p className="mt-1.5 text-sm font-medium text-[#d5bd9a]">
-              KLOTHÉ KÜHL
+              <ShinyText
+                text="KLOTHÉ KÜHL"
+                color="#d5bd9a"
+                shineColor="#fff8ec"
+                speed={3.6}
+                delay={3.4}
+                shineWidth={55}
+              />
             </p>
           </div>
           <div>
